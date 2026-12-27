@@ -165,18 +165,18 @@ export function AssessmentRunner({
     const visibleItems = onlyWrong ? result.reviewQuestions.filter((r) => !r.isCorrect) : result.reviewQuestions;
     return (
       <div className="space-y-5 animate-fade-in">
-        <Card className="bg-navy-900 text-white border-0">
+        <Card className="bg-[#1F2937] text-white border-0">
           <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <Badge className="bg-white/15 text-white border-white/20">
                 {quiz.kind === 'mock_exam' ? 'Mock Exam Results' : 'Quiz Results'}
               </Badge>
               <h2 className="mt-2 text-2xl font-bold">{quiz.title}</h2>
-              <p className="text-xs text-slate-300 mt-1">{quiz.disclaimer}</p>
+              <p className="text-xs text-[#D1D5DB] mt-1">{quiz.disclaimer}</p>
             </div>
             <div className="text-left sm:text-right">
               <div className="text-4xl font-bold tabular-nums">{result.percentage}%</div>
-              <div className="text-xs text-slate-300 mt-1">
+              <div className="text-xs text-[#D1D5DB] mt-1">
                 {result.score} / {result.totalQuestions} correct · +{result.xpEarned} XP
               </div>
             </div>
@@ -189,8 +189,8 @@ export function AssessmentRunner({
             {result.topicBreakdown.map((t) => (
               <div key={t.topicTitle} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-navy-900">{t.topicTitle}</span>
-                  <span className="tabular-nums text-slate-600">{t.correct}/{t.total} ({t.percentage}%)</span>
+                  <span className="font-medium text-[#1F2937]">{t.topicTitle}</span>
+                  <span className="tabular-nums text-muted-foreground">{t.correct}/{t.total} ({t.percentage}%)</span>
                 </div>
                 <ProgressBar
                   value={t.percentage}
@@ -202,7 +202,7 @@ export function AssessmentRunner({
         </Card>
 
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-semibold text-navy-900">Detailed Answer Explanations</h3>
+          <h3 className="text-base font-semibold text-[#1F2937]">Detailed Answer Explanations</h3>
           <div className="flex gap-2">
             <Button size="sm" variant={onlyWrong ? 'default' : 'outline'} onClick={() => setOnlyWrong((v) => !v)}>
               {onlyWrong ? 'Showing Incorrect Only' : 'Filter Incorrect Only'}
@@ -218,7 +218,7 @@ export function AssessmentRunner({
             <Card key={r.index} className={r.isCorrect ? 'border-emerald-200' : 'border-red-200'}>
               <CardContent className="p-4 space-y-2 text-xs">
                 <div className="flex items-start justify-between gap-2">
-                  <div className="font-semibold text-navy-900 text-sm">
+                  <div className="font-semibold text-[#1F2937] text-sm">
                     {r.index + 1}. {r.prompt}
                   </div>
                   <Badge variant={r.isCorrect ? 'success' : 'danger'}>
@@ -226,15 +226,15 @@ export function AssessmentRunner({
                     {r.isCorrect ? 'Correct' : 'Incorrect'}
                   </Badge>
                 </div>
-                <div className="flex flex-wrap gap-3 text-slate-600">
+                <div className="flex flex-wrap gap-3 text-muted-foreground">
                   <span>Your answer: <strong className={r.isCorrect ? 'text-emerald-700' : 'text-red-700'}>{r.selectedAnswer || '(blank)'}</strong></span>
                   <span>Correct answer: <strong className="text-emerald-700">{r.correctAnswer}</strong></span>
                   {r.referenceCode && <Badge variant="muted">{r.referenceCode}</Badge>}
                 </div>
-                <div className="rounded-lg bg-slate-50 border border-slate-200/80 p-3 text-slate-700 leading-relaxed">
+                <div className="rounded-lg bg-gold-50 border border-border/80 p-3 text-foreground leading-relaxed">
                   <strong>Explanation:</strong> {r.explanation}
                   {r.solutionSteps && r.solutionSteps.length > 0 && (
-                    <ol className="list-decimal list-inside mt-1.5 space-y-0.5 text-slate-600">
+                    <ol className="list-decimal list-inside mt-1.5 space-y-0.5 text-muted-foreground">
                       {r.solutionSteps.map((s, i) => <li key={i}>{s}</li>)}
                     </ol>
                   )}
@@ -258,17 +258,17 @@ export function AssessmentRunner({
         <CardContent className="p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-bold text-navy-900 text-sm sm:text-base">{quiz.title}</span>
+              <span className="font-bold text-[#1F2937] text-sm sm:text-base">{quiz.title}</span>
               <Badge variant={quiz.isAIGenerated ? 'iris' : 'default'}>
                 {quiz.isAIGenerated ? 'AI-Generated Practice' : 'Verified Practice Bank'}
               </Badge>
             </div>
-            <div className="text-[11px] text-slate-500 mt-0.5">{quiz.disclaimer}</div>
+            <div className="text-[11px] text-muted-foreground mt-0.5">{quiz.disclaimer}</div>
           </div>
           <div className="flex items-center gap-3">
             <div
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-sm font-bold tabular-nums ${
-                lowTime ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-navy-900 text-white'
+                lowTime ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-[#1F2937] text-white'
               }`}
             >
               <Clock className="h-4 w-4" />
@@ -304,7 +304,7 @@ export function AssessmentRunner({
             </Button>
           </CardHeader>
           <CardContent className="space-y-5">
-            <div className="text-sm sm:text-base font-medium text-navy-900 leading-relaxed">{q.prompt}</div>
+            <div className="text-sm sm:text-base font-medium text-[#1F2937] leading-relaxed">{q.prompt}</div>
 
             {q.options && q.options.length > 0 ? (
               <div className="space-y-2.5">
@@ -316,13 +316,13 @@ export function AssessmentRunner({
                       onClick={() => setAnswers((a) => ({ ...a, [q.index]: opt }))}
                       className={`w-full rounded-xl border p-3.5 text-left text-xs sm:text-sm transition-all flex items-center gap-3 ${
                         active
-                          ? 'border-royal-500 bg-royal-50 text-royal-900 font-medium shadow-sm'
-                          : 'border-slate-200 bg-white text-navy-800 hover:bg-slate-50'
+                          ? 'border-gold-500 bg-gold-50 text-gold-700 font-medium shadow-sm'
+                          : 'border-border bg-white text-[#1F2937] hover:bg-gold-50'
                       }`}
                     >
                       <span
                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                          active ? 'bg-royal-600 text-white' : 'bg-slate-100 text-slate-600'
+                          active ? 'bg-gold-500 text-white' : 'bg-gold-50 text-muted-foreground'
                         }`}
                       >
                         {String.fromCharCode(65 + oi)}
@@ -334,7 +334,7 @@ export function AssessmentRunner({
               </div>
             ) : (
               <div className="space-y-1.5">
-                <div className="text-xs text-slate-500">Type your exact answer:</div>
+                <div className="text-xs text-muted-foreground">Type your exact answer:</div>
                 <Input
                   placeholder="Enter your answer..."
                   value={answers[q.index] || ''}
@@ -343,7 +343,7 @@ export function AssessmentRunner({
               </div>
             )}
 
-            <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-between pt-3 border-t border-border">
               <Button
                 variant="outline"
                 size="sm"
@@ -375,10 +375,10 @@ export function AssessmentRunner({
                 const isAns = Boolean(answers[item.index]?.trim());
                 const isFlag = Boolean(flagged[item.index]);
                 const isCur = idx === currentIdx;
-                let cls = 'border-slate-200 bg-white text-slate-600';
-                if (isFlag) cls = 'border-iris-400 bg-iris-100 text-iris-900 font-bold';
-                else if (isAns) cls = 'border-royal-400 bg-royal-50 text-royal-800 font-semibold';
-                if (isCur) cls += ' ring-2 ring-navy-900';
+                let cls = 'border-border bg-white text-muted-foreground';
+                if (isFlag) cls = 'border-gold-400 bg-gold-100 text-gold-500 font-bold';
+                else if (isAns) cls = 'border-gold-400 bg-gold-50 text-gold-700 font-semibold';
+                if (isCur) cls += ' ring-2 ring-[#1F2937]';
                 return (
                   <button
                     key={item.index}
@@ -390,7 +390,7 @@ export function AssessmentRunner({
                 );
               })}
             </div>
-            <div className="text-[11px] text-slate-500 space-y-1 pt-2 border-t border-slate-100">
+            <div className="text-[11px] text-muted-foreground space-y-1 pt-2 border-t border-border">
               <div>• Blue = Answered</div>
               <div>• Purple = Flagged for review</div>
               <div>• Auto-saves every 20 seconds</div>

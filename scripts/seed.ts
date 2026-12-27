@@ -29,7 +29,7 @@ async function seed() {
   await mongoose.connect(uri);
   console.log('Connected to MongoDB for seeding...');
 
-  // 1. Seed 12 Subjects
+  // 1. Seed Subjects
   const subjectMap = new Map<string, mongoose.Types.ObjectId>();
   for (const s of SEED_SUBJECTS) {
     const doc = await Subject.findOneAndUpdate(

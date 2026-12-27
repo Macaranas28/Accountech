@@ -110,7 +110,7 @@ export default function MaterialDetailPage() {
     <AppShell>
       <div className="space-y-6 animate-fade-in">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link href="/library" className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-navy-900">
+          <Link href="/library" className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-[#1F2937]">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Reviewer Library
           </Link>
           {material && (
@@ -136,11 +136,11 @@ export default function MaterialDetailPage() {
         </div>
 
         {loading ? (
-          <div className="py-16 text-center text-xs text-slate-500 flex justify-center gap-2">
+          <div className="py-16 text-center text-xs text-muted-foreground flex justify-center gap-2">
             <Loader2 className="h-4 w-4 animate-spin" /> Loading document...
           </div>
         ) : !material ? (
-          <Card><CardContent className="p-8 text-center text-sm text-slate-500">Document not found or access denied.</CardContent></Card>
+          <Card><CardContent className="p-8 text-center text-sm text-muted-foreground">Document not found or access denied.</CardContent></Card>
         ) : (
           <div className="grid gap-5 lg:grid-cols-3">
             <Card>
@@ -161,7 +161,7 @@ export default function MaterialDetailPage() {
                     {material.processingError}
                   </div>
                 )}
-                <div className="space-y-2.5 pt-2 border-t border-slate-100">
+                <div className="space-y-2.5 pt-2 border-t border-border">
                   <div className="space-y-1">
                     <Label>Rename Title</Label>
                     <Input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} />
@@ -188,17 +188,17 @@ export default function MaterialDetailPage() {
               </CardHeader>
               <CardContent className="space-y-3 max-h-[600px] overflow-y-auto">
                 {chunks.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">
+                  <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
                     No text chunks extracted yet. If this is an image or scanned PDF, configure <code>OPENAI_API_KEY</code> and click Reprocess to run Vision OCR.
                   </div>
                 ) : (
                   chunks.map((c) => (
-                    <div key={c.chunkIndex} className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5 space-y-1.5">
-                      <div className="flex items-center justify-between text-[11px] text-slate-500">
-                        <span className="font-semibold text-navy-800">Chunk #{c.chunkIndex + 1} · Page {c.pageNumber}</span>
+                    <div key={c.chunkIndex} className="rounded-xl border border-border/80 bg-gold-50/50 p-3.5 space-y-1.5">
+                      <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                        <span className="font-semibold text-[#1F2937]">Chunk #{c.chunkIndex + 1} · Page {c.pageNumber}</span>
                         <span>~{c.tokenEstimate} tokens</span>
                       </div>
-                      <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-wrap">{c.content}</p>
+                      <p className="text-xs text-foreground leading-relaxed whitespace-pre-wrap">{c.content}</p>
                     </div>
                   ))
                 )}

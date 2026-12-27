@@ -6,25 +6,31 @@
   :root {
     --font-inter: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
     --font-jetbrains: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace;
-    --background: 220 33% 98%;
-    --foreground: 222 58% 14%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 58% 14%;
+
+    /* ── AccounTech AI — Professional Yellow Theme tokens ──────────────────
+       Primary Yellow      #FACC15   Secondary Yellow   #EAB308
+       Soft Yellow BG      #FEFCE8   Dark Gold          #A16207
+       Main Text           #1F2937   Secondary Text     #6B7280
+       White               #FFFFFF   Light Border       #E5E7EB          */
+    --background: 54 92% 98%;          /* soft warm page canvas (#FEFCE8 tint) */
+    --foreground: 215 28% 17%;         /* Main Text #1F2937 */
+    --card: 0 0% 100%;                 /* White */
+    --card-foreground: 215 28% 17%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 58% 14%;
-    --primary: 224 83% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 35% 95%;
-    --secondary-foreground: 222 58% 18%;
-    --muted: 220 30% 94%;
-    --muted-foreground: 220 18% 44%;
-    --accent: 258 88% 96%;
-    --accent-foreground: 258 70% 42%;
+    --popover-foreground: 215 28% 17%;
+    --primary: 48 96% 53%;             /* Primary Yellow #FACC15 */
+    --primary-foreground: 26 55% 16%;  /* dark gold-brown text on yellow */
+    --secondary: 54 92% 95%;           /* Soft Yellow Background #FEFCE8 */
+    --secondary-foreground: 36 92% 33%; /* Dark Gold #A16207 */
+    --muted: 50 40% 96%;
+    --muted-foreground: 220 9% 46%;    /* Secondary Text #6B7280 */
+    --accent: 54 92% 95%;
+    --accent-foreground: 36 92% 33%;   /* Dark Gold #A16207 */
     --destructive: 0 78% 54%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 26% 89%;
-    --input: 220 26% 87%;
-    --ring: 224 83% 53%;
+    --border: 220 13% 91%;             /* Light Border #E5E7EB */
+    --input: 220 13% 88%;
+    --ring: 45 93% 47%;                /* Secondary Yellow #EAB308 */
     --radius: 0.75rem;
   }
 
@@ -33,7 +39,7 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-royal-100 selection:text-navy-900;
+    @apply bg-background text-foreground antialiased selection:bg-gold-200 selection:text-gold-900;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 }
@@ -54,6 +60,10 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+  /* Brand gradient used for hero banners & brand marks */
+  .bg-gold-gradient {
+    background-image: linear-gradient(120deg, #EAB308 0%, #FACC15 55%, #FDE047 100%);
+  }
 }
 
 /* Clean custom scrollbars */
@@ -65,9 +75,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(15, 28, 56, 0.16);
+  background: rgba(161, 98, 7, 0.2);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(15, 28, 56, 0.28);
+  background: rgba(161, 98, 7, 0.34);
 }

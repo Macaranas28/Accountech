@@ -14,12 +14,12 @@ export function ConfigBanner({
 }) {
   if (kind === 'auth') {
     return (
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-royal-200 bg-royal-50/70 p-4 text-sm text-navy-900">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-gold-200 bg-gold-50/70 p-4 text-sm text-[#1F2937]">
         <div className="flex items-start gap-3">
-          <Lock className="h-5 w-5 text-royal-600 shrink-0 mt-0.5" />
+          <Lock className="h-5 w-5 text-gold-500 shrink-0 mt-0.5" />
           <div>
             <div className="font-semibold">Sign in to save your work</div>
-            <p className="text-xs text-slate-600 mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               {message ||
                 'Create a student account or sign in to upload reviewers, track quizzes, earn XP, and save AI tutoring conversations.'}
             </p>

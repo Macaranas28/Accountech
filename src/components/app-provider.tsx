@@ -15,6 +15,7 @@ export interface AuthUser {
   weeklyGoalMinutes?: number;
   gamificationEnabled?: boolean;
   targetExamDate?: string | null;
+  hasCompletedOnboarding?: boolean;
   xp: number;
   streakDays: number;
   longestStreak?: number;

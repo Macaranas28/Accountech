@@ -48,11 +48,11 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center bg-[#f5f7fc] px-4 py-12">
       <div className="w-full max-w-md space-y-5">
         <Link href="/" className="flex items-center justify-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-navy-900 via-royal-600 to-iris-600 text-white shadow">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#1F2937] via-gold-500 to-gold-500 text-white shadow">
             <FileText className="h-5 w-5" />
           </div>
-          <span className="text-xl font-bold text-navy-900">
-            AccounTech <span className="text-royal-600">AI</span>
+          <span className="text-xl font-bold text-[#1F2937]">
+            AccounTech <span className="text-gold-500">AI</span>
           </span>
         </Link>
 
@@ -105,7 +105,7 @@ export default function RegisterPage() {
                     id="year"
                     value={academicYear}
                     onChange={(e) => setAcademicYear(e.target.value)}
-                    className="flex h-9.5 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-navy-900"
+                    className="flex h-9.5 w-full rounded-lg border border-border bg-white px-2.5 text-xs text-[#1F2937]"
                   >
                     <option>1st Year BSA</option>
                     <option>2nd Year BSA</option>
@@ -121,7 +121,7 @@ export default function RegisterPage() {
                     id="lang"
                     value={preferredLanguage}
                     onChange={(e) => setPreferredLanguage(e.target.value as 'en' | 'fil' | 'bilingual')}
-                    className="flex h-9.5 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-navy-900"
+                    className="flex h-9.5 w-full rounded-lg border border-border bg-white px-2.5 text-xs text-[#1F2937]"
                   >
                     <option value="bilingual">English + Filipino</option>
                     <option value="en">English Only</option>
@@ -134,9 +134,9 @@ export default function RegisterPage() {
                 Create Account
               </Button>
             </form>
-            <p className="mt-4 text-center text-xs text-slate-500">
+            <p className="mt-4 text-center text-xs text-muted-foreground">
               Already registered?{' '}
-              <Link href="/login" className="font-medium text-royal-600 hover:underline">
+              <Link href="/login" className="font-medium text-gold-500 hover:underline">
                 Sign in
               </Link>
             </p>

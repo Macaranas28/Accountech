@@ -4,18 +4,19 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-500/40 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default: 'bg-royal-600 text-white shadow-sm hover:bg-royal-700 active:scale-[0.99]',
-        navy: 'bg-navy-900 text-white shadow-sm hover:bg-navy-800',
-        iris: 'bg-iris-600 text-white shadow-sm hover:bg-iris-700',
-        outline: 'border border-border bg-white text-navy-900 hover:bg-navy-50 hover:border-navy-200',
-        secondary: 'bg-navy-50 text-navy-800 hover:bg-navy-100',
-        ghost: 'text-navy-700 hover:bg-navy-50 hover:text-navy-900',
+        default: 'bg-primary text-primary-foreground shadow-sm hover:bg-gold-500 hover:shadow-gold active:scale-[0.99]',
+        gold: 'bg-primary text-primary-foreground shadow-sm hover:bg-gold-500 hover:shadow-gold active:scale-[0.99]',
+        navy: 'bg-[#1F2937] text-white shadow-sm hover:bg-[#1F2937]',
+        iris: 'bg-gold-700 text-white shadow-sm hover:bg-gold-800',
+        outline: 'border border-gold-200 bg-white text-foreground hover:bg-gold-50 hover:border-gold-300',
+        secondary: 'bg-gold-100 text-gold-800 hover:bg-gold-200',
+        ghost: 'text-foreground hover:bg-gold-50 hover:text-gold-800',
         destructive: 'bg-red-600 text-white hover:bg-red-700',
-        link: 'text-royal-600 underline-offset-4 hover:underline p-0 h-auto',
+        link: 'text-gold-700 underline-offset-4 hover:underline p-0 h-auto',
       },
       size: {
         default: 'h-9.5 px-4 py-2',

@@ -30,7 +30,7 @@ export const SEED_SUBJECTS: SeedSubject[] = [
     description:
       'Foundations of double-entry bookkeeping, accounting cycle, adjusting entries, bank reconciliation, receivables, inventories, and financial statement preparation under PFRS/PAS.',
     icon: 'BookOpen',
-    accentColor: '#2556eb',
+    accentColor: '#EAB308',
     order: 1,
     cpaleWeight: '14.3% (CPALE FAR)',
     standards: ['PAS 1', 'PAS 2', 'PAS 7', 'PAS 16'],
@@ -114,7 +114,7 @@ export const SEED_SUBJECTS: SeedSubject[] = [
     description:
       'In-depth accounting for cash & cash equivalents, receivables, investments, property plant & equipment, intangibles, liabilities, leases, and shareholders’ equity.',
     icon: 'Layers',
-    accentColor: '#1d44d8',
+    accentColor: '#CA8A04',
     order: 3,
     cpaleWeight: 'Core of FAR',
     standards: ['PAS 16', 'PAS 36', 'PAS 38', 'PFRS 9', 'PFRS 15', 'PFRS 16'],
@@ -204,7 +204,7 @@ export const SEED_SUBJECTS: SeedSubject[] = [
     description:
       'Manufacturing cost flows, job-order costing, process costing, equivalent units (FIFO & Weighted Average), joint and by-products, standard costing, and ABC.',
     icon: 'Factory',
-    accentColor: '#7c3aed',
+    accentColor: '#CA8A04',
     order: 5,
     cpaleWeight: 'CPALE AFAR / MAS',
     standards: ['PAS 2 (Conversion Costs)', 'Cost Management Framework'],
@@ -273,7 +273,7 @@ export const SEED_SUBJECTS: SeedSubject[] = [
     description:
       'Audit planning, materiality, risk assessment, internal control evaluation, substantive procedures, audit sampling, audit reports, and professional ethics under PSAs.',
     icon: 'ShieldCheck',
-    accentColor: '#0f1c38',
+    accentColor: '#1F2937',
     order: 7,
     cpaleWeight: '14.3% (CPALE AUD)',
     standards: ['PSA 200', 'PSA 315 (Revised 2019)', 'PSA 330', 'PSA 500', 'PSA 700'],
@@ -314,7 +314,7 @@ export const SEED_SUBJECTS: SeedSubject[] = [
     description:
       'Philippine National Internal Revenue Code covering income taxation (individuals & corporations), VAT, percentage taxes, excise, estate & donor’s tax, and remedies.',
     icon: 'Landmark',
-    accentColor: '#1e39af',
+    accentColor: '#A16207',
     order: 8,
     cpaleWeight: '14.3% (CPALE TAX)',
     standards: ['NIRC (as amended)', 'TRAIN (RA 10963)', 'CREATE (RA 11534)', 'EOPT (RA 11976)'],
@@ -357,7 +357,7 @@ export const SEED_SUBJECTS: SeedSubject[] = [
     description:
       'Law on obligations and contracts, sales, negotiable instruments, agency, credit transactions, Revised Corporation Code, and special business laws in the Philippines.',
     icon: 'Scale',
-    accentColor: '#355ba2',
+    accentColor: '#A16207',
     order: 9,
     cpaleWeight: '14.3% (CPALE RFBT)',
     standards: ['Civil Code Book IV', 'RA 11232 (RCC)', 'RA 9520 (Cooperatives)'],
@@ -387,7 +387,7 @@ export const SEED_SUBJECTS: SeedSubject[] = [
     description:
       'Time value of money, capital budgeting (NPV, IRR, Payback), cost of capital (WACC), working capital policy, financial ratios, and risk-return valuation.',
     icon: 'Calculator',
-    accentColor: '#2556eb',
+    accentColor: '#EAB308',
     order: 10,
     cpaleWeight: 'Core of MAS',
     standards: ['Corporate Finance Valuation Principles'],
@@ -468,6 +468,384 @@ export const SEED_SUBJECTS: SeedSubject[] = [
         name: 'Share Capital (Par Value Issuance)',
         formula: 'Shares Issued × Par Value (Excess → Share Premium)',
         explanation: 'Separates legal capital from Additional Paid-In Capital (APIC).',
+      },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────────────────
+  // Curriculum expansion — additional BSA subjects (ACC 113–148, SSP 008).
+  // References cite only widely-recognized standards/laws. Items that require
+  // course-syllabus verification are explicitly flagged in the reference note.
+  // ─────────────────────────────────────────────────────────────────────────
+  {
+    code: 'ACC 115',
+    slug: 'management-science',
+    title: 'Management Science',
+    shortTitle: 'Mgmt Science',
+    category: 'MAS',
+    description:
+      'Quantitative decision-making tools applied to business and accounting problems: linear programming, decision analysis, network models (PERT/CPM), inventory and queuing models, forecasting, and simulation. This is a methodology subject grounded in operations-research practice rather than a single accounting standard.',
+    icon: 'Network',
+    accentColor: '#EAB308',
+    order: 13,
+    cpaleWeight: 'MAS Elective / Quantitative Analysis',
+    standards: [],
+    references: [
+      {
+        title: 'Management Science / Operations Research methods',
+        standardCode: 'MAS-QM (methodology)',
+        effectiveDate: 'Academic methodology — not governed by PFRS/PAS',
+        jurisdiction: 'IFRS',
+        note: 'VERIFY formulas and terminology against your official course syllabus and prescribed textbook.',
+      },
+    ],
+    formulas: [
+      {
+        name: 'Economic Order Quantity (EOQ)',
+        formula: '√(2DS ÷ H)',
+        explanation: 'D = annual demand, S = ordering cost per order, H = holding cost per unit per year.',
+      },
+      {
+        name: 'PERT Expected Time',
+        formula: '(Optimistic + 4 × Most Likely + Pessimistic) ÷ 6',
+        explanation: 'Beta-weighted expected duration of a network activity.',
+      },
+      {
+        name: 'Linear Programming Objective',
+        formula: 'Optimize Z = c₁x₁ + c₂x₂ + … subject to constraints',
+        explanation: 'Standard optimization form solved by graphical or simplex methods.',
+      },
+    ],
+  },
+  {
+    code: 'ACC 140',
+    slug: 'auditing-assurance-concepts-applications-1',
+    title: 'Auditing & Assurance: Concepts and Applications 1',
+    shortTitle: 'Auditing 1',
+    category: 'AUD',
+    description:
+      'Fundamentals of independent audit and assurance engagements: professional ethics, audit planning and materiality, risk assessment, understanding internal control, evidence-gathering, and audit documentation under Philippine Standards on Auditing (PSAs).',
+    icon: 'ShieldCheck',
+    accentColor: '#A16207',
+    order: 14,
+    cpaleWeight: 'Auditing Core (Part 1)',
+    standards: ['PSA 200', 'PSA 220', 'PSA 230', 'PSA 240', 'PSA 300', 'PSA 315 (Revised 2019)', 'PSA 320', 'PSA 500'],
+    references: [
+      {
+        title: 'Overall Objectives of the Independent Auditor and the Conduct of an Audit',
+        standardCode: 'PSA 200',
+        effectiveDate: 'Effective for audits of periods beginning on/after Dec 15, 2009',
+        jurisdiction: 'PH',
+      },
+      {
+        title: 'Identifying and Assessing Risks of Material Misstatement',
+        standardCode: 'PSA 315 (Revised 2019)',
+        effectiveDate: 'Effective for periods beginning on/after Dec 15, 2021',
+        jurisdiction: 'PH',
+        note: 'Verify the FRSC/BOA adoption date of the latest ISA revision applicable to your exam year.',
+      },
+      {
+        title: 'Materiality in Planning and Performing an Audit',
+        standardCode: 'PSA 320',
+        effectiveDate: 'Effective Dec 15, 2009 (as amended)',
+        jurisdiction: 'PH',
+      },
+    ],
+    formulas: [
+      {
+        name: 'Audit Risk Model',
+        formula: 'AR = IR × CR × DR',
+        explanation: 'Inherent Risk × Control Risk (Risk of Material Misstatement) is inversely related to acceptable Detection Risk.',
+      },
+    ],
+  },
+  {
+    code: 'ACC 141',
+    slug: 'auditing-assurance-concepts-applications-2',
+    title: 'Auditing & Assurance: Concepts and Applications 2',
+    shortTitle: 'Auditing 2',
+    category: 'AUD',
+    description:
+      'Completion and reporting phase of the audit: auditing accounting estimates, related parties, fraud and going concern, subsequent events and written representations, using the work of others and group audits, forming the opinion, and the types of audit reports including key audit matters.',
+    icon: 'FileCheck2',
+    accentColor: '#854D0E',
+    order: 15,
+    cpaleWeight: 'Auditing Core (Part 2)',
+    standards: ['PSA 540 (Revised)', 'PSA 550', 'PSA 560', 'PSA 570 (Revised)', 'PSA 580', 'PSA 600', 'PSA 700 (Revised)', 'PSA 701', 'PSA 705', 'PSA 706'],
+    references: [
+      {
+        title: 'Forming an Opinion and Reporting on Financial Statements',
+        standardCode: 'PSA 700 (Revised)',
+        effectiveDate: 'Effective for audits of financial statements for periods ending on/after Dec 15, 2016',
+        jurisdiction: 'PH',
+        note: 'Verify the current PSA 700 (Revised) effective date adopted by the FRSC.',
+      },
+      {
+        title: 'Communicating Key Audit Matters in the Independent Auditor’s Report',
+        standardCode: 'PSA 701',
+        effectiveDate: 'Effective for audits of financial statements for periods ending on/after Dec 15, 2016',
+        jurisdiction: 'PH',
+      },
+      {
+        title: 'Going Concern',
+        standardCode: 'PSA 570 (Revised)',
+        effectiveDate: 'Effective for audits of financial statements for periods ending on/after Dec 15, 2016',
+        jurisdiction: 'PH',
+      },
+    ],
+    formulas: [],
+  },
+  {
+    code: 'ACC 148',
+    slug: 'performance-management-system',
+    title: 'Performance Management System',
+    shortTitle: 'Perf Mgmt',
+    category: 'MAS',
+    description:
+      'Design and use of performance measurement and management-control systems: responsibility accounting, return on investment and residual income, the balanced scorecard, key performance indicators, transfer pricing, and variance analysis. A framework-driven management accounting subject, not governed by a single PFRS/PAS standard.',
+    icon: 'Gauge',
+    accentColor: '#CA8A04',
+    order: 16,
+    cpaleWeight: 'MAS Core / Management Control',
+    standards: [],
+    references: [
+      {
+        title: 'Performance management & management-control frameworks',
+        standardCode: 'MAS-PMS (framework)',
+        effectiveDate: 'Academic/professional framework',
+        jurisdiction: 'IFRS',
+        note: 'VERIFY the specific frameworks expected in your syllabus (e.g., Balanced Scorecard, responsibility accounting, transfer pricing).',
+      },
+    ],
+    formulas: [
+      {
+        name: 'Return on Investment (ROI)',
+        formula: 'Operating Income ÷ Operating (Invested) Assets',
+        explanation: 'Also expressed as Margin × Turnover.',
+      },
+      {
+        name: 'Residual Income (RI)',
+        formula: 'Operating Income − (Required Rate of Return × Operating Assets)',
+        explanation: 'Peso profit above the minimum required return; encourages goal-congruent decisions.',
+      },
+      {
+        name: 'Transfer Price (General Rule)',
+        formula: 'Min = Variable Cost + Opportunity Cost; Max = Market Price',
+        explanation: 'Range within which an internal transfer is economically acceptable to both divisions.',
+      },
+    ],
+  },
+  {
+    code: 'ACC 114',
+    slug: 'auditing-assurance-specialized-industries',
+    title: 'Auditing & Assurance: Specialized Industries',
+    shortTitle: 'Auditing Spec',
+    category: 'AUD',
+    description:
+      'Applying assurance concepts to specialized industries and regulated entities: banks and other financial institutions, insurance companies, government/COA-audited agencies, not-for-profit organizations, and cooperatives — including each sector’s distinctive regulatory framework and audit considerations.',
+    icon: 'Building2',
+    accentColor: '#713F12',
+    order: 17,
+    cpaleWeight: 'Auditing Elective / Specialized',
+    standards: ['PSA (ISAs)', 'RA 8791 (General Banking Law of 2000)', 'RA 10607 (Insurance Code, as amended)', 'PD 1445 (Government Auditing Code)', 'RA 9520 (Philippine Cooperative Code of 2008)'],
+    references: [
+      {
+        title: 'General Banking Law of 2000',
+        standardCode: 'RA 8791',
+        effectiveDate: 'Effective Jun 20, 2000',
+        jurisdiction: 'PH',
+        note: 'Bank operations are further governed by Bangko Sentral ng Pilipinas (BSP) circulars — VERIFY the latest BSP issuances.',
+      },
+      {
+        title: 'Insurance Code (as amended)',
+        standardCode: 'RA 10607',
+        effectiveDate: 'Effective 2013 (amending PD 612)',
+        jurisdiction: 'PH',
+        note: 'Verify current Insurance Commission circulars applicable to insurance-entity audits.',
+      },
+      {
+        title: 'State Audit Code of the Philippines',
+        standardCode: 'PD 1445',
+        effectiveDate: 'Effective Jun 11, 1978 (as amended)',
+        jurisdiction: 'PH',
+        note: 'Governs Commission on Audit (COA) audit of government agencies; verify current COA rules.',
+      },
+    ],
+    formulas: [],
+  },
+  {
+    code: 'ACC 117',
+    slug: 'statistical-analysis-with-software-application',
+    title: 'Statistical Analysis with Software Application',
+    shortTitle: 'Stat Analysis',
+    category: 'AIS',
+    description:
+      'Business statistics supported by spreadsheet and statistical software: descriptive statistics, probability distributions, sampling and estimation, hypothesis testing, correlation and simple/multiple regression, and interpreting outputs for business decisions. A methodology subject rather than a standards-governed accounting topic.',
+    icon: 'Sigma',
+    accentColor: '#A16207',
+    order: 18,
+    cpaleWeight: 'Quantitative Methods / Software Tools',
+    standards: [],
+    references: [
+      {
+        title: 'Business statistics & data-analysis methods',
+        standardCode: 'STAT (methodology)',
+        effectiveDate: 'Academic methodology — not governed by PFRS/PAS',
+        jurisdiction: 'IFRS',
+        note: 'VERIFY the specific software and formulas required by your course (e.g., Excel Analysis ToolPak, SPSS, or R).',
+      },
+    ],
+    formulas: [
+      {
+        name: 'Arithmetic Mean',
+        formula: 'x̄ = Σx ÷ n',
+        explanation: 'Sum of observations divided by the number of observations.',
+      },
+      {
+        name: 'Z-score',
+        formula: 'z = (x − μ) ÷ σ',
+        explanation: 'Number of standard deviations an observation lies from the population mean.',
+      },
+      {
+        name: 'Simple Linear Regression',
+        formula: 'ŷ = a + bx',
+        explanation: 'Least-squares line relating a dependent to an independent variable.',
+      },
+    ],
+  },
+  {
+    code: 'ACC 113',
+    slug: 'accounting-for-business-combinations',
+    title: 'Accounting for Business Combinations',
+    shortTitle: 'Business Comb',
+    category: 'AFAR',
+    description:
+      'The acquisition method under PFRS 3 (recognizing goodwill or a bargain purchase gain, measuring non-controlling interests), consolidated financial statements under PFRS 10, investments in associates under PAS 28, joint arrangements under PFRS 11, and consolidation eliminations of intercompany transactions.',
+    icon: 'GitMerge',
+    accentColor: '#854D0E',
+    order: 19,
+    cpaleWeight: 'AFAR Core',
+    standards: ['PFRS 3', 'PFRS 10', 'PAS 28', 'PFRS 11', 'PFRS 12', 'PAS 36'],
+    references: [
+      {
+        title: 'Business Combinations',
+        standardCode: 'PFRS 3',
+        effectiveDate: 'Effective Jul 1, 2009 (as amended)',
+        jurisdiction: 'PH',
+        note: 'Requires the acquisition method; NCI may be measured at fair value or proportionate share of net identifiable assets.',
+      },
+      {
+        title: 'Consolidated Financial Statements',
+        standardCode: 'PFRS 10',
+        effectiveDate: 'Effective Jan 1, 2013',
+        jurisdiction: 'PH',
+      },
+      {
+        title: 'Investments in Associates and Joint Ventures',
+        standardCode: 'PAS 28',
+        effectiveDate: 'Effective Jan 1, 2013 (as amended)',
+        jurisdiction: 'PH',
+      },
+    ],
+    formulas: [
+      {
+        name: 'Goodwill (Acquisition Method)',
+        formula: 'Consideration Transferred + NCI + Previously Held Interest − Fair Value of Net Identifiable Assets',
+        explanation: 'Positive excess is goodwill; negative excess is recognized immediately as a bargain purchase gain in profit or loss.',
+      },
+      {
+        name: 'Consolidated Net Assets',
+        formula: 'Parent Net Assets + Subsidiary Net Assets − Investment in Subsidiary + Adjustments for Fair Value & Goodwill',
+        explanation: 'Eliminates the parent’s investment against its share of subsidiary equity.',
+      },
+    ],
+  },
+  {
+    code: 'ACC 116',
+    slug: 'accounting-research-methods',
+    title: 'Accounting Research Methods',
+    shortTitle: 'Research Methods',
+    category: 'CORE',
+    description:
+      'Research design and method for accounting and business: formulating the research problem, reviewing literature, developing hypotheses, quantitative and qualitative designs, sampling, data collection and analysis, and research ethics and reporting. A methodology subject rather than a standards-governed topic.',
+    icon: 'Microscope',
+    accentColor: '#A16207',
+    order: 20,
+    cpaleWeight: 'Research / Capstone Foundation',
+    standards: [],
+    references: [
+      {
+        title: 'Accounting & business research methodology',
+        standardCode: 'RES (methodology)',
+        effectiveDate: 'Academic methodology — not governed by PFRS/PAS',
+        jurisdiction: 'IFRS',
+        note: 'VERIFY your institution’s required research format and citation style (e.g., APA) and any thesis handbook rules.',
+      },
+    ],
+    formulas: [],
+  },
+  {
+    code: 'SSP 008',
+    slug: 'student-success-program-4',
+    title: 'Student Success Program 4',
+    shortTitle: 'SSP 4',
+    category: 'CORE',
+    description:
+      'Capstone student-success course for BSA students: advanced academic and CPA-review study strategies, professional ethics and values, licensure and career readiness, communication and teamwork, and personal well-being as future accountants.',
+    icon: 'GraduationCap',
+    accentColor: '#EAB308',
+    order: 21,
+    cpaleWeight: 'Non-CPALE / Student Development',
+    standards: ['RA 9298 (Philippine Accountancy Act of 2004)'],
+    references: [
+      {
+        title: 'Philippine Accountancy Act of 2004',
+        standardCode: 'RA 9298',
+        effectiveDate: 'Effective May 13, 2004',
+        jurisdiction: 'PH',
+        note: 'Governs the CPA profession and licensure; VERIFY current PRC–Board of Accountancy (BOA) CPALE syllabus and requirements.',
+      },
+    ],
+    formulas: [],
+  },
+  {
+    code: 'ACC 142',
+    slug: 'accounting-for-special-transactions-part-2',
+    title: 'Accounting for Special Transactions Part 2',
+    shortTitle: 'Special Trans 2',
+    category: 'AFAR',
+    description:
+      'Advanced special transactions: home-office and branch accounting, consignment sales, installment sales and related profit recognition, franchise accounting, and accounting for long-term construction contracts under the five-step revenue model.',
+    icon: 'Repeat2',
+    accentColor: '#CA8A04',
+    order: 22,
+    cpaleWeight: 'AFAR Elective / Special Transactions',
+    standards: ['PFRS 15', 'PAS 21', 'PFRS 11'],
+    references: [
+      {
+        title: 'Revenue from Contracts with Customers',
+        standardCode: 'PFRS 15',
+        effectiveDate: 'Effective Jan 1, 2018',
+        jurisdiction: 'PH',
+        note: 'Five-step model governs long-term construction and franchise revenue recognition (over-time vs point-in-time).',
+      },
+      {
+        title: 'Effects of Changes in Foreign Exchange Rates',
+        standardCode: 'PAS 21',
+        effectiveDate: 'Effective Jan 1, 2005 (as amended)',
+        jurisdiction: 'PH',
+        note: 'Relevant to home-office/branch accounting across currencies.',
+      },
+    ],
+    formulas: [
+      {
+        name: 'Percentage of Completion',
+        formula: 'Costs Incurred to Date ÷ Total Estimated Costs',
+        explanation: 'Over-time revenue recognition measure when performance obligations are satisfied over time.',
+      },
+      {
+        name: 'Installment Gross Profit',
+        formula: 'Collections × Gross Profit Rate',
+        explanation: 'Realized gross profit recognized as collections are received.',
       },
     ],
   },

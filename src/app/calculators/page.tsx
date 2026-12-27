@@ -248,8 +248,8 @@ export default function CalculatorsPage() {
     <AppShell>
       <div className="space-y-6 animate-fade-in">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Accounting Calculator Center</h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+          <h1 className="text-2xl font-bold text-[#1F2937]">Accounting Calculator Center</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             17 verified deterministic calculators displaying formula, substitution, step-by-step computation, schedules, and proof checks.
           </p>
         </div>
@@ -265,11 +265,11 @@ export default function CalculatorsPage() {
                   setResult(null);
                 }}
                 className={`w-full rounded-lg px-3 py-2 text-left text-xs transition-colors flex items-center justify-between ${
-                  selectedId === c.id ? 'bg-royal-600 text-white font-semibold' : 'text-navy-800 hover:bg-slate-100'
+                  selectedId === c.id ? 'bg-gold-500 text-white font-semibold' : 'text-[#1F2937] hover:bg-gold-50'
                 }`}
               >
                 <span className="truncate">{c.name}</span>
-                <span className={`text-[9px] uppercase ${selectedId === c.id ? 'text-royal-100' : 'text-slate-400'}`}>
+                <span className={`text-[9px] uppercase ${selectedId === c.id ? 'text-gold-100' : 'text-muted-foreground'}`}>
                   {c.group}
                 </span>
               </button>
@@ -281,7 +281,7 @@ export default function CalculatorsPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <Calculator className="h-4 w-4 text-royal-600" />
+                  <Calculator className="h-4 w-4 text-gold-500" />
                   {active.name}
                 </CardTitle>
                 <CardDescription>Enter values below to compute deterministic step-by-step results</CardDescription>
@@ -296,7 +296,7 @@ export default function CalculatorsPage() {
                           <select
                             value={String(currentInputs[f.key] ?? f.defaultValue)}
                             onChange={(e) => updateField(f.key, e.target.value)}
-                            className="flex h-9.5 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs"
+                            className="flex h-9.5 w-full rounded-lg border border-border bg-white px-2.5 text-xs"
                           >
                             {f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                           </select>
@@ -321,7 +321,7 @@ export default function CalculatorsPage() {
 
             {result && (
               <Card className="animate-fade-in">
-                <CardHeader className="bg-navy-900 text-white rounded-t-xl">
+                <CardHeader className="bg-[#1F2937] text-white rounded-t-xl">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <Badge className="bg-white/15 text-white border-white/20">Verified Result</Badge>
@@ -336,47 +336,47 @@ export default function CalculatorsPage() {
                   {result.secondaryMetrics && result.secondaryMetrics.length > 0 && (
                     <div className="grid gap-2 sm:grid-cols-3">
                       {result.secondaryMetrics.map((m) => (
-                        <div key={m.label} className="rounded-lg bg-slate-50 border border-slate-200/80 p-3">
-                          <div className="text-[11px] text-slate-500">{m.label}</div>
-                          <div className="text-sm font-bold text-navy-900 font-mono mt-0.5">{m.value}</div>
+                        <div key={m.label} className="rounded-lg bg-gold-50 border border-border/80 p-3">
+                          <div className="text-[11px] text-muted-foreground">{m.label}</div>
+                          <div className="text-sm font-bold text-[#1F2937] font-mono mt-0.5">{m.value}</div>
                         </div>
                       ))}
                     </div>
                   )}
 
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-lg bg-royal-50/60 border border-royal-100 p-3">
-                      <div className="font-semibold text-navy-900 mb-1">Formula</div>
-                      <div className="font-mono text-royal-800">{result.formula}</div>
+                    <div className="rounded-lg bg-gold-50/60 border border-gold-100 p-3">
+                      <div className="font-semibold text-[#1F2937] mb-1">Formula</div>
+                      <div className="font-mono text-gold-700">{result.formula}</div>
                     </div>
-                    <div className="rounded-lg bg-royal-50/60 border border-royal-100 p-3">
-                      <div className="font-semibold text-navy-900 mb-1">Substitution</div>
-                      <div className="font-mono text-royal-800">{result.substitution}</div>
+                    <div className="rounded-lg bg-gold-50/60 border border-gold-100 p-3">
+                      <div className="font-semibold text-[#1F2937] mb-1">Substitution</div>
+                      <div className="font-mono text-gold-700">{result.substitution}</div>
                     </div>
                   </div>
 
                   <div>
-                    <div className="font-semibold text-navy-900 mb-1.5">Computation Steps</div>
-                    <ol className="list-decimal list-inside space-y-1 text-slate-700 leading-relaxed">
+                    <div className="font-semibold text-[#1F2937] mb-1.5">Computation Steps</div>
+                    <ol className="list-decimal list-inside space-y-1 text-foreground leading-relaxed">
                       {result.steps.map((s, i) => <li key={i}>{s}</li>)}
                     </ol>
                   </div>
 
                   {result.table && (
-                    <div className="overflow-x-auto rounded-lg border border-slate-200">
+                    <div className="overflow-x-auto rounded-lg border border-border">
                       <table className="w-full text-xs">
-                        <thead className="bg-slate-100 text-navy-900">
+                        <thead className="bg-gold-50 text-[#1F2937]">
                           <tr>
                             {result.table.headers.map((h) => (
                               <th key={h} className="px-3 py-2 text-left font-semibold">{h}</th>
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-border">
                           {result.table.rows.map((r, ri) => (
                             <tr key={ri}>
                               {r.map((cell, ci) => (
-                                <td key={ci} className={`px-3 py-2 font-mono tabular-nums ${ci === 0 ? 'font-semibold text-navy-900' : ''}`}>
+                                <td key={ci} className={`px-3 py-2 font-mono tabular-nums ${ci === 0 ? 'font-semibold text-[#1F2937]' : ''}`}>
                                   {cell}
                                 </td>
                               ))}
@@ -387,7 +387,7 @@ export default function CalculatorsPage() {
                     </div>
                   )}
 
-                  <div className="rounded-lg bg-slate-50 border border-slate-200/80 p-3 text-slate-700">
+                  <div className="rounded-lg bg-gold-50 border border-border/80 p-3 text-foreground">
                     <strong>Explanation:</strong> {result.explanation}
                   </div>
                   <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-emerald-900 flex items-start gap-2">

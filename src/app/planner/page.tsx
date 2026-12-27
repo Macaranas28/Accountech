@@ -8,6 +8,7 @@ import { useApp } from '@/components/app-provider';
 import { ConfigBanner } from '@/components/status-banner';
 import { Button } from '@/components/ui/button';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label, ProgressBar } from '@/components/ui/primitives';
+import { HelpPanel, PageHeader, StepList } from '@/components/ui/kit';
 import { SEED_SUBJECTS } from '@/data/subjects';
 
 interface StudyTask {
@@ -109,12 +110,22 @@ export default function PlannerPage() {
   return (
     <AppShell>
       <div className="space-y-6 animate-fade-in">
-        <div>
-          <h1 className="text-2xl font-bold text-navy-900">Personalized Study Planner</h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Automatically prioritizes your weakest topics and builds a realistic daily study schedule around your exam dates.
-          </p>
-        </div>
+        <PageHeader
+          title="Study Planner"
+          description="Automatically prioritizes your weakest topics and builds a realistic daily study schedule around your exam dates."
+          icon={CalendarDays}
+        />
+
+        <HelpPanel title="How the Study Planner works">
+          <StepList
+            steps={[
+              'Set your target exam date and available study time.',
+              'Choose the subjects you want to schedule.',
+              'Generate or add study tasks to your plan.',
+              'Tick off completed tasks to track your progress.',
+            ]}
+          />
+        </HelpPanel>
 
         {!user && <ConfigBanner kind="auth" />}
 
@@ -122,7 +133,7 @@ export default function PlannerPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <Sparkles className="h-4 w-4 text-iris-600" />
+                <Sparkles className="h-4 w-4 text-gold-500" />
                 Generate Study Plan
               </CardTitle>
               <CardDescription>Prioritizes subjects with lower recorded mastery scores</CardDescription>
@@ -160,7 +171,7 @@ export default function PlannerPage() {
                             setSelectedSubjects((p) => (on ? p.filter((x) => x !== s.slug) : [...p, s.slug]))
                           }
                           className={`rounded-full px-2.5 py-1 text-[11px] font-medium border ${
-                            on ? 'bg-royal-600 text-white border-royal-600' : 'bg-white text-slate-600 border-slate-200'
+                            on ? 'bg-gold-500 text-white border-gold-500' : 'bg-white text-muted-foreground border-border'
                           }`}
                         >
                           {s.code}
@@ -180,9 +191,9 @@ export default function PlannerPage() {
           <div className="lg:col-span-2 space-y-4">
             {plans.length === 0 ? (
               <Card>
-                <CardContent className="p-10 text-center text-xs text-slate-500">
-                  <CalendarDays className="h-8 w-8 mx-auto text-slate-300 mb-2" />
-                  <p className="font-medium text-navy-900">No active study plans yet</p>
+                <CardContent className="p-10 text-center text-xs text-muted-foreground">
+                  <CalendarDays className="h-8 w-8 mx-auto text-[#D1D5DB] mb-2" />
+                  <p className="font-medium text-[#1F2937]">No active study plans yet</p>
                   <p className="mt-1">Create a plan on the left to schedule daily review sessions.</p>
                 </CardContent>
               </Card>
@@ -198,14 +209,14 @@ export default function PlannerPage() {
                           <CardTitle className="text-base">{p.title}</CardTitle>
                           <CardDescription>{p.goal}</CardDescription>
                         </div>
-                        <button onClick={() => deletePlan(p.id)} className="text-slate-400 hover:text-red-600">
+                        <button onClick={() => deletePlan(p.id)} className="text-muted-foreground hover:text-red-600">
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
                       <div className="pt-2 space-y-1">
-                        <div className="flex justify-between text-[11px] text-slate-500">
+                        <div className="flex justify-between text-[11px] text-muted-foreground">
                           <span>{done} / {p.tasks.length} tasks completed</span>
-                          <span className="font-semibold text-navy-900">{pct}%</span>
+                          <span className="font-semibold text-[#1F2937]">{pct}%</span>
                         </div>
                         <ProgressBar value={pct} barClassName="bg-emerald-500" />
                       </div>
@@ -216,21 +227,21 @@ export default function PlannerPage() {
                           key={t._id}
                           onClick={() => toggleTask(p.id, t)}
                           className={`flex items-start justify-between gap-3 rounded-xl border p-3 text-xs cursor-pointer transition-colors ${
-                            t.completed ? 'bg-slate-50 border-slate-100 opacity-70' : 'bg-white border-slate-200 hover:border-royal-300'
+                            t.completed ? 'bg-gold-50 border-border opacity-70' : 'bg-white border-border hover:border-gold-300'
                           }`}
                         >
                           <div className="flex items-start gap-2.5">
-                            <CheckCircle2 className={`h-4 w-4 shrink-0 mt-0.5 ${t.completed ? 'text-emerald-600' : 'text-slate-300'}`} />
+                            <CheckCircle2 className={`h-4 w-4 shrink-0 mt-0.5 ${t.completed ? 'text-emerald-600' : 'text-[#D1D5DB]'}`} />
                             <div>
-                              <div className={`font-semibold text-navy-900 ${t.completed ? 'line-through' : ''}`}>{t.title}</div>
-                              <div className="text-[11px] text-slate-500 mt-0.5">
+                              <div className={`font-semibold text-[#1F2937] ${t.completed ? 'line-through' : ''}`}>{t.title}</div>
+                              <div className="text-[11px] text-muted-foreground mt-0.5">
                                 {new Date(t.scheduledDate).toLocaleDateString()} · {t.durationMinutes} min
                                 {t.notes ? ` · ${t.notes}` : ''}
                               </div>
                             </div>
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
-                            {t.reminderEnabled && <Bell className="h-3 w-3 text-royal-500" />}
+                            {t.reminderEnabled && <Bell className="h-3 w-3 text-gold-500" />}
                             <Badge variant={t.priority === 'high' ? 'danger' : t.priority === 'medium' ? 'warning' : 'muted'}>
                               {t.priority}
                             </Badge>

@@ -9,6 +9,7 @@ import { ConfigBanner } from '@/components/status-banner';
 import { AssessmentRunner, type ActiveQuizSession } from '@/components/assessment-runner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Label } from '@/components/ui/primitives';
+import { HelpPanel, PageHeader, StepList } from '@/components/ui/kit';
 import { SEED_SUBJECTS } from '@/data/subjects';
 
 export default function MockExamPage() {
@@ -73,12 +74,22 @@ export default function MockExamPage() {
       <div className="space-y-6 animate-fade-in">
         {!active ? (
           <>
-            <div>
-              <h1 className="text-2xl font-bold text-navy-900">Mock Board Examination Simulator</h1>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                Full timed examination environment with question flagging, navigator grid, auto-submit, and topic-by-topic diagnostics.
-              </p>
-            </div>
+            <PageHeader
+              title="Mock Board Examination"
+              description="Full timed examination environment with question flagging, navigator grid, auto-submit, and topic-by-topic diagnostics."
+              icon={Timer}
+            />
+
+            <HelpPanel title="Before you start a mock exam">
+              <StepList
+                steps={[
+                  'Select the subject or choose a full mixed board simulation.',
+                  'Review the number of items and the time limit shown.',
+                  'Click Start Exam when you are ready — the timer begins immediately.',
+                  'Submit at the end to see your score and explanations.',
+                ]}
+              />
+            </HelpPanel>
 
             <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/80 p-4 text-xs text-amber-950">
               <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
@@ -104,7 +115,7 @@ export default function MockExamPage() {
                       max={60}
                       value={count}
                       onChange={(e) => setCount(Math.max(5, Math.min(60, Number(e.target.value) || 20)))}
-                      className="flex h-10 w-full rounded-lg border border-slate-200 px-3 text-sm"
+                      className="flex h-10 w-full rounded-lg border border-border px-3 text-sm"
                     />
                   </div>
                   <div className="space-y-1">
@@ -115,7 +126,7 @@ export default function MockExamPage() {
                       max={240}
                       value={durationMinutes}
                       onChange={(e) => setDurationMinutes(Math.max(5, Math.min(240, Number(e.target.value) || 45)))}
-                      className="flex h-10 w-full rounded-lg border border-slate-200 px-3 text-sm"
+                      className="flex h-10 w-full rounded-lg border border-border px-3 text-sm"
                     />
                   </div>
                 </div>
@@ -130,7 +141,7 @@ export default function MockExamPage() {
                           key={s.slug}
                           onClick={() => toggleSubj(s.slug)}
                           className={`rounded-xl border p-3 text-left text-xs transition-all ${
-                            on ? 'border-royal-500 bg-royal-50 text-royal-900 font-medium' : 'border-slate-200 bg-white text-slate-600'
+                            on ? 'border-gold-500 bg-gold-50 text-gold-700 font-medium' : 'border-border bg-white text-muted-foreground'
                           }`}
                         >
                           <div className="font-bold">{s.code}</div>
@@ -141,9 +152,9 @@ export default function MockExamPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-4 text-xs text-slate-600 space-y-1">
-                  <div className="font-semibold text-navy-900 flex items-center gap-1.5">
-                    <ShieldCheck className="h-4 w-4 text-royal-600" /> Exam Rules
+                <div className="rounded-xl bg-gold-50 border border-border/80 p-4 text-xs text-muted-foreground space-y-1">
+                  <div className="font-semibold text-[#1F2937] flex items-center gap-1.5">
+                    <ShieldCheck className="h-4 w-4 text-gold-500" /> Exam Rules
                   </div>
                   <div>• Timer starts immediately upon clicking Begin Mock Examination.</div>
                   <div>• Answers auto-save every 20 seconds and auto-submit when time reaches 00:00.</div>

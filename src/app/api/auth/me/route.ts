@@ -15,6 +15,7 @@ const updateProfileSchema = z.object({
   weeklyGoalMinutes: z.number().min(30).max(4200).optional(),
   gamificationEnabled: z.boolean().optional(),
   targetExamDate: z.string().optional().nullable(),
+  hasCompletedOnboarding: z.boolean().optional(),
 });
 
 export async function GET() {
@@ -45,6 +46,7 @@ export async function GET() {
         weeklyGoalMinutes: user.weeklyGoalMinutes,
         gamificationEnabled: user.gamificationEnabled,
         targetExamDate: user.targetExamDate,
+        hasCompletedOnboarding: user.hasCompletedOnboarding ?? false,
         xp: user.xp,
         streakDays: user.streakDays,
         longestStreak: user.longestStreak,
@@ -70,6 +72,7 @@ export async function PATCH(request: Request) {
     if (body.dailyStudyMinutes !== undefined) update.dailyStudyMinutes = body.dailyStudyMinutes;
     if (body.weeklyGoalMinutes !== undefined) update.weeklyGoalMinutes = body.weeklyGoalMinutes;
     if (body.gamificationEnabled !== undefined) update.gamificationEnabled = body.gamificationEnabled;
+    if (body.hasCompletedOnboarding !== undefined) update.hasCompletedOnboarding = body.hasCompletedOnboarding;
     if (body.targetExamDate !== undefined) {
       update.targetExamDate = body.targetExamDate ? new Date(body.targetExamDate) : null;
     }
@@ -102,6 +105,7 @@ export async function PATCH(request: Request) {
         weeklyGoalMinutes: user.weeklyGoalMinutes,
         gamificationEnabled: user.gamificationEnabled,
         targetExamDate: user.targetExamDate,
+        hasCompletedOnboarding: user.hasCompletedOnboarding ?? false,
         xp: user.xp,
         streakDays: user.streakDays,
       },

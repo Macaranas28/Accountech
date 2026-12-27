@@ -18,6 +18,7 @@ import { useApp } from '@/components/app-provider';
 import { ConfigBanner } from '@/components/status-banner';
 import { Button } from '@/components/ui/button';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } from '@/components/ui/primitives';
+import { HelpPanel, PageHeader } from '@/components/ui/kit';
 import { SEED_SUBJECTS } from '@/data/subjects';
 import { formatBytes } from '@/lib/utils';
 
@@ -144,12 +145,19 @@ export default function LibraryPage() {
   return (
     <AppShell>
       <div className="space-y-6 animate-fade-in">
-        <div>
-          <h1 className="text-2xl font-bold text-navy-900">Reviewer Library & Private Uploads</h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Upload your PDF, DOCX, PPTX, TXT, or scanned image reviewers. Extracted chunks remain private to your account and power RAG citations in AI Tutor.
+        <PageHeader
+          title="Reviewer Library"
+          icon={FolderUp}
+          description="Upload your PDF, DOCX, PPTX, TXT, or scanned image reviewers. Extracted chunks remain private to your account and power RAG citations in AI Tutor."
+        />
+
+        <HelpPanel title="Uploading your reviewers">
+          <p>
+            Supported formats include PDF, DOCX/TXT, and images (JPG, PNG). Files are organized by subject and chapter, then become
+            searchable AI study material for your Tutor and Solver sessions. Each upload shows a processing status while it is
+            extracted and indexed.
           </p>
-        </div>
+        </HelpPanel>
 
         {!user && <ConfigBanner kind="auth" />}
         {!system.aiConfigured && (
@@ -164,7 +172,7 @@ export default function LibraryPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <FolderUp className="h-4 w-4 text-royal-600" />
+                <FolderUp className="h-4 w-4 text-gold-500" />
                 Upload New Material
               </CardTitle>
               <CardDescription>Max {system.maxUploadSizeMB} MB · PDF, DOCX, PPTX, TXT, JPG, PNG</CardDescription>
@@ -177,7 +185,7 @@ export default function LibraryPage() {
                     type="file"
                     accept=".pdf,.docx,.pptx,.txt,.jpg,.jpeg,.png"
                     onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-                    className="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-royal-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-royal-700 hover:file:bg-royal-100"
+                    className="block w-full text-xs text-muted-foreground file:mr-3 file:rounded-lg file:border-0 file:bg-gold-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-gold-600 hover:file:bg-gold-100"
                   />
                 </div>
                 <div className="space-y-1">
@@ -189,7 +197,7 @@ export default function LibraryPage() {
                   <select
                     value={subjectSlug}
                     onChange={(e) => setSubjectSlug(e.target.value)}
-                    className="flex h-9.5 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-navy-900"
+                    className="flex h-9.5 w-full rounded-lg border border-border bg-white px-2.5 text-xs text-[#1F2937]"
                   >
                     {SEED_SUBJECTS.map((s) => (
                       <option key={s.slug} value={s.slug}>{s.title}</option>
@@ -231,7 +239,7 @@ export default function LibraryPage() {
                 <CardTitle className="text-base">My Private Documents ({materials.length})</CardTitle>
                 <div className="flex flex-wrap gap-2">
                   <div className="relative">
-                    <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                    <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
                     <Input
                       placeholder="Search..."
                       value={search}
@@ -242,7 +250,7 @@ export default function LibraryPage() {
                   <select
                     value={subjectFilter}
                     onChange={(e) => setSubjectFilter(e.target.value)}
-                    className="h-8.5 rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                    className="h-8.5 rounded-lg border border-border bg-white px-2 text-xs"
                   >
                     <option value="all">All Subjects</option>
                     {SEED_SUBJECTS.map((s) => (
@@ -252,7 +260,7 @@ export default function LibraryPage() {
                   <select
                     value={folderFilter}
                     onChange={(e) => setFolderFilter(e.target.value)}
-                    className="h-8.5 rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                    className="h-8.5 rounded-lg border border-border bg-white px-2 text-xs"
                   >
                     <option value="all">All Folders</option>
                     {folders.map((f) => <option key={f} value={f}>{f}</option>)}
@@ -262,13 +270,13 @@ export default function LibraryPage() {
             </CardHeader>
             <CardContent>
               {loadingList ? (
-                <div className="py-12 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
+                <div className="py-12 text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
                   <Loader2 className="h-4 w-4 animate-spin" /> Loading library...
                 </div>
               ) : materials.length === 0 ? (
-                <div className="py-12 text-center border border-dashed border-slate-200 rounded-xl p-6 text-xs text-slate-500">
-                  <FolderOpen className="h-8 w-8 mx-auto text-slate-300 mb-2" />
-                  <p className="font-medium text-navy-900">No documents uploaded yet</p>
+                <div className="py-12 text-center border border-dashed border-border rounded-xl p-6 text-xs text-muted-foreground">
+                  <FolderOpen className="h-8 w-8 mx-auto text-[#D1D5DB] mb-2" />
+                  <p className="font-medium text-[#1F2937]">No documents uploaded yet</p>
                   <p className="mt-1">Upload lecture slides, reviewers, or notes to unlock cited AI answers.</p>
                 </div>
               ) : (
@@ -276,20 +284,20 @@ export default function LibraryPage() {
                   {materials.map((m) => (
                     <div
                       key={m.id}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-200/80 p-3.5 hover:border-royal-200 transition-colors"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border/80 p-3.5 hover:border-gold-200 transition-colors"
                     >
                       <div className="flex items-start gap-3 min-w-0">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy-50 text-navy-700 font-mono text-[10px] font-bold uppercase">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F9FAFB] text-[#374151] font-mono text-[10px] font-bold uppercase">
                           {m.fileExtension}
                         </div>
                         <div className="min-w-0">
                           <Link
                             href={`/library/${m.id}`}
-                            className="text-sm font-semibold text-navy-900 hover:text-royal-600 truncate block"
+                            className="text-sm font-semibold text-[#1F2937] hover:text-gold-500 truncate block"
                           >
                             {m.title}
                           </Link>
-                          <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500">
+                          <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-muted-foreground">
                             <span>{formatBytes(m.fileSizeBytes)}</span>
                             <span>·</span>
                             <span>{m.pageCount} pg</span>

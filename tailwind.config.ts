@@ -50,6 +50,20 @@ const config: Config = {
           600: '#7c3aed',
           700: '#6d28d9',
         },
+        // AccounTech AI brand yellow theme (centered on the requested palette)
+        gold: {
+          50: '#FEFCE8', // Soft Yellow Background
+          100: '#FEF9C3',
+          200: '#FEF08A',
+          300: '#FDE047',
+          400: '#FACC15', // Primary Yellow
+          500: '#EAB308', // Secondary Yellow
+          600: '#CA8A04',
+          700: '#A16207', // Dark Gold
+          800: '#854D0E',
+          900: '#713F12',
+          950: '#422006',
+        },
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
@@ -89,8 +103,9 @@ const config: Config = {
         mono: ['var(--font-jetbrains)', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        soft: '0 1px 2px rgba(15, 28, 56, 0.04), 0 4px 16px rgba(15, 28, 56, 0.05)',
-        elevated: '0 4px 12px rgba(15, 28, 56, 0.08), 0 12px 32px rgba(15, 28, 56, 0.06)',
+        soft: '0 1px 2px rgba(113, 63, 18, 0.04), 0 4px 16px rgba(113, 63, 18, 0.05)',
+        elevated: '0 4px 12px rgba(113, 63, 18, 0.08), 0 12px 32px rgba(113, 63, 18, 0.06)',
+        gold: '0 4px 14px rgba(234, 179, 8, 0.25)',
       },
       keyframes: {
         'fade-in': {

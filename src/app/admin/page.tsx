@@ -67,9 +67,9 @@ export default function AdminPage() {
       <AppShell>
         <Card>
           <CardContent className="p-10 text-center space-y-2">
-            <Shield className="h-8 w-8 mx-auto text-slate-300" />
-            <h1 className="text-lg font-bold text-navy-900">Administrator Access Required</h1>
-            <p className="text-xs text-slate-500">Sign in with an administrator account to access platform management and audit logs.</p>
+            <Shield className="h-8 w-8 mx-auto text-[#D1D5DB]" />
+            <h1 className="text-lg font-bold text-[#1F2937]">Administrator Access Required</h1>
+            <p className="text-xs text-muted-foreground">Sign in with an administrator account to access platform management and audit logs.</p>
           </CardContent>
         </Card>
       </AppShell>
@@ -80,8 +80,8 @@ export default function AdminPage() {
     <AppShell>
       <div className="space-y-6 animate-fade-in">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Administrator Dashboard</h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">Manage users, curriculum records, document moderation, AI token usage, and security audit logs.</p>
+          <h1 className="text-2xl font-bold text-[#1F2937]">Administrator Dashboard</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">Manage users, curriculum records, document moderation, AI token usage, and security audit logs.</p>
         </div>
 
         {data && (
@@ -95,8 +95,8 @@ export default function AdminPage() {
               ].map(([label, val]) => (
                 <Card key={String(label)}>
                   <CardContent className="p-5">
-                    <div className="text-xs text-slate-500">{label}</div>
-                    <div className="text-2xl font-bold text-navy-900 mt-1 tabular-nums">{val}</div>
+                    <div className="text-xs text-muted-foreground">{label}</div>
+                    <div className="text-2xl font-bold text-[#1F2937] mt-1 tabular-nums">{val}</div>
                   </CardContent>
                 </Card>
               ))}
@@ -105,14 +105,14 @@ export default function AdminPage() {
             <div className="grid gap-5 lg:grid-cols-2">
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-base"><Users className="h-4 w-4 text-royal-600" /> User Management</CardTitle>
+                  <CardTitle className="flex items-center gap-2 text-base"><Users className="h-4 w-4 text-gold-500" /> User Management</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2 max-h-96 overflow-y-auto">
                   {data.users.map((u) => (
-                    <div key={u.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 p-3 text-xs">
+                    <div key={u.id} className="flex items-center justify-between gap-2 rounded-lg border border-border p-3 text-xs">
                       <div className="min-w-0">
-                        <div className="font-semibold text-navy-900 truncate">{u.name}</div>
-                        <div className="text-slate-500 truncate">{u.email}</div>
+                        <div className="font-semibold text-[#1F2937] truncate">{u.name}</div>
+                        <div className="text-muted-foreground truncate">{u.email}</div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <Badge variant={u.role === 'admin' ? 'iris' : 'muted'}>{u.role}</Badge>
@@ -132,10 +132,10 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent className="space-y-2 max-h-96 overflow-y-auto">
                   {data.materials.map((m) => (
-                    <div key={m.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 p-3 text-xs">
+                    <div key={m.id} className="flex items-center justify-between gap-2 rounded-lg border border-border p-3 text-xs">
                       <div className="min-w-0">
-                        <div className="font-semibold text-navy-900 truncate">{m.title}</div>
-                        <div className="text-slate-500">{m.fileExtension.toUpperCase()} · {formatBytes(m.fileSizeBytes)} · {m.status}</div>
+                        <div className="font-semibold text-[#1F2937] truncate">{m.title}</div>
+                        <div className="text-muted-foreground">{m.fileExtension.toUpperCase()} · {formatBytes(m.fileSizeBytes)} · {m.status}</div>
                       </div>
                       <Button size="sm" variant={m.isFlagged ? 'destructive' : 'outline'} onClick={() => toggleFlag(m.id, !m.isFlagged)}>
                         {m.isFlagged ? 'Flagged' : 'Flag'}
@@ -150,7 +150,7 @@ export default function AdminPage() {
               <CardHeader><CardTitle className="text-base">Recent Security & Audit Logs</CardTitle></CardHeader>
               <CardContent className="overflow-x-auto">
                 <table className="w-full text-xs">
-                  <thead className="bg-slate-50 text-slate-600">
+                  <thead className="bg-gold-50 text-muted-foreground">
                     <tr>
                       <th className="p-2.5 text-left">Action</th>
                       <th className="p-2.5 text-left">Resource</th>
@@ -158,13 +158,13 @@ export default function AdminPage() {
                       <th className="p-2.5 text-right">Timestamp</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-border">
                     {data.auditLogs.map((l) => (
                       <tr key={l.id}>
-                        <td className="p-2.5 font-mono font-medium text-navy-900">{l.action}</td>
+                        <td className="p-2.5 font-mono font-medium text-[#1F2937]">{l.action}</td>
                         <td className="p-2.5">{l.resource}</td>
-                        <td className="p-2.5 text-slate-600">{l.actorEmail || 'system'}</td>
-                        <td className="p-2.5 text-right text-slate-500">{new Date(l.createdAt).toLocaleString()}</td>
+                        <td className="p-2.5 text-muted-foreground">{l.actorEmail || 'system'}</td>
+                        <td className="p-2.5 text-right text-muted-foreground">{new Date(l.createdAt).toLocaleString()}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -123,8 +123,8 @@ export default function WorkspacePage() {
     <AppShell>
       <div className="space-y-6 animate-fade-in">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Interactive Accounting Workspace</h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+          <h1 className="text-2xl font-bold text-[#1F2937]">Interactive Accounting Workspace</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Hands-on practice labs with automatic Debit/Credit validation, Trial Balance error detection, Financial Statements, and Bank Reconciliation proofs.
           </p>
         </div>
@@ -141,8 +141,8 @@ export default function WorkspacePage() {
               onClick={() => setTab(id as typeof tab)}
               className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
                 tab === id
-                  ? 'bg-navy-900 text-white shadow-sm'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                  ? 'bg-[#1F2937] text-white shadow-sm'
+                  : 'bg-white border border-border text-foreground hover:bg-gold-50'
               }`}
             >
               {label}
@@ -157,7 +157,7 @@ export default function WorkspacePage() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <CardTitle className="text-base">{JE_SCENARIO.title}</CardTitle>
-                  <CardDescription className="mt-1 text-slate-700">{JE_SCENARIO.prompt}</CardDescription>
+                  <CardDescription className="mt-1 text-foreground">{JE_SCENARIO.prompt}</CardDescription>
                 </div>
                 <Badge variant={jeBalanced ? 'success' : 'danger'}>
                   {jeBalanced ? 'Balanced' : 'Unbalanced'}
@@ -165,9 +165,9 @@ export default function WorkspacePage() {
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <div className="overflow-x-auto rounded-xl border border-border">
                 <table className="w-full text-xs">
-                  <thead className="bg-navy-900 text-white">
+                  <thead className="bg-[#1F2937] text-white">
                     <tr>
                       <th className="p-2.5 text-left">Account Title</th>
                       <th className="p-2.5 text-right w-40">Debit (₱)</th>
@@ -175,7 +175,7 @@ export default function WorkspacePage() {
                       <th className="p-2.5 w-10"></th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-border">
                     {jeRows.map((row, idx) => (
                       <tr key={idx}>
                         <td className="p-2">
@@ -184,7 +184,7 @@ export default function WorkspacePage() {
                             onChange={(e) =>
                               setJeRows((rows) => rows.map((r, i) => (i === idx ? { ...r, account: e.target.value } : r)))
                             }
-                            className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                            className="h-9 w-full rounded-lg border border-border bg-white px-2 text-xs"
                           >
                             {ACCOUNT_OPTIONS.map((acc) => <option key={acc}>{acc}</option>)}
                           </select>
@@ -212,7 +212,7 @@ export default function WorkspacePage() {
                         <td className="p-2 text-center">
                           <button
                             onClick={() => setJeRows((rows) => rows.filter((_, i) => i !== idx))}
-                            className="text-slate-400 hover:text-red-600"
+                            className="text-muted-foreground hover:text-red-600"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -220,7 +220,7 @@ export default function WorkspacePage() {
                       </tr>
                     ))}
                   </tbody>
-                  <tfoot className="bg-slate-50 font-bold text-navy-900">
+                  <tfoot className="bg-gold-50 font-bold text-[#1F2937]">
                     <tr>
                       <td className="p-2.5">Totals</td>
                       <td className="p-2.5 text-right font-mono tabular-nums">{formatPHP(jeDebitTotal)}</td>
@@ -255,7 +255,7 @@ export default function WorkspacePage() {
               )}
 
               {showJeExp && (
-                <div className="rounded-xl bg-royal-50 border border-royal-100 p-3 text-xs text-navy-900">
+                <div className="rounded-xl bg-gold-50 border border-gold-100 p-3 text-xs text-[#1F2937]">
                   <strong>Explanation:</strong> {JE_SCENARIO.explanation}
                 </div>
               )}
@@ -278,9 +278,9 @@ export default function WorkspacePage() {
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <div className="overflow-x-auto rounded-xl border border-border">
                 <table className="w-full text-xs">
-                  <thead className="bg-navy-900 text-white">
+                  <thead className="bg-[#1F2937] text-white">
                     <tr>
                       <th className="p-2.5 text-left">Account Name</th>
                       <th className="p-2.5 text-right w-40">Debit (₱)</th>
@@ -288,7 +288,7 @@ export default function WorkspacePage() {
                       <th className="p-2.5 w-10"></th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-border">
                     {tbRows.map((row, idx) => (
                       <tr key={idx}>
                         <td className="p-2">
@@ -315,14 +315,14 @@ export default function WorkspacePage() {
                           />
                         </td>
                         <td className="p-2 text-center">
-                          <button onClick={() => setTbRows((rs) => rs.filter((_, i) => i !== idx))} className="text-slate-400 hover:text-red-600">
+                          <button onClick={() => setTbRows((rs) => rs.filter((_, i) => i !== idx))} className="text-muted-foreground hover:text-red-600">
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
                         </td>
                       </tr>
                     ))}
                   </tbody>
-                  <tfoot className="bg-slate-50 font-bold text-navy-900">
+                  <tfoot className="bg-gold-50 font-bold text-[#1F2937]">
                     <tr>
                       <td className="p-2.5">Trial Balance Totals</td>
                       <td className="p-2.5 text-right font-mono">{formatPHP(tbD)}</td>
@@ -363,7 +363,7 @@ export default function WorkspacePage() {
                   <button
                     key={id}
                     onClick={() => setFsType(id as typeof fsType)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-medium ${fsType === id ? 'bg-royal-600 text-white' : 'bg-slate-100 text-slate-700'}`}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium ${fsType === id ? 'bg-gold-500 text-white' : 'bg-gold-50 text-foreground'}`}
                   >
                     {label}
                   </button>
@@ -381,15 +381,15 @@ export default function WorkspacePage() {
                       </div>
                     ))}
                   </div>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs space-y-2">
-                    <div className="font-bold text-navy-900 text-sm border-b pb-2">Statement of Profit or Loss</div>
+                  <div className="rounded-xl border border-border bg-gold-50/70 p-4 text-xs space-y-2">
+                    <div className="font-bold text-[#1F2937] text-sm border-b pb-2">Statement of Profit or Loss</div>
                     <div className="flex justify-between"><span>Revenue</span><span className="font-mono">{formatPHP(fs.revenue)}</span></div>
-                    <div className="flex justify-between text-slate-600"><span>Less: Cost of Goods Sold</span><span className="font-mono">({formatPHP(fs.cogs)})</span></div>
+                    <div className="flex justify-between text-muted-foreground"><span>Less: Cost of Goods Sold</span><span className="font-mono">({formatPHP(fs.cogs)})</span></div>
                     <div className="flex justify-between font-semibold border-t pt-1"><span>Gross Profit</span><span className="font-mono">{formatPHP(gp)}</span></div>
-                    <div className="flex justify-between text-slate-600"><span>Less: Operating Expenses</span><span className="font-mono">({formatPHP(fs.opex)})</span></div>
+                    <div className="flex justify-between text-muted-foreground"><span>Less: Operating Expenses</span><span className="font-mono">({formatPHP(fs.opex)})</span></div>
                     <div className="flex justify-between font-semibold border-t pt-1"><span>Income Before Tax</span><span className="font-mono">{formatPHP(ebt)}</span></div>
-                    <div className="flex justify-between text-slate-600"><span>Income Tax ({fs.taxRate}%)</span><span className="font-mono">({formatPHP(tax)})</span></div>
-                    <div className="flex justify-between text-sm font-bold text-emerald-700 border-t-2 border-navy-900 pt-2"><span>Net Income</span><span className="font-mono">{formatPHP(netIncome)}</span></div>
+                    <div className="flex justify-between text-muted-foreground"><span>Income Tax ({fs.taxRate}%)</span><span className="font-mono">({formatPHP(tax)})</span></div>
+                    <div className="flex justify-between text-sm font-bold text-emerald-700 border-t-2 border-[#1F2937] pt-2"><span>Net Income</span><span className="font-mono">{formatPHP(netIncome)}</span></div>
                   </div>
                 </>
               )}
@@ -404,15 +404,15 @@ export default function WorkspacePage() {
                       </div>
                     ))}
                   </div>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs space-y-2">
+                  <div className="rounded-xl border border-border bg-gold-50/70 p-4 text-xs space-y-2">
                     <div className="flex items-center justify-between border-b pb-2">
-                      <span className="font-bold text-navy-900 text-sm">Balance Sheet Check</span>
+                      <span className="font-bold text-[#1F2937] text-sm">Balance Sheet Check</span>
                       <Badge variant={sfpBalanced ? 'success' : 'danger'}>{sfpBalanced ? 'Balanced' : 'Diff: ' + formatPHP(totalAssets - (totalLiab + totalEquity))}</Badge>
                     </div>
                     <div className="flex justify-between font-semibold"><span>Total Assets</span><span className="font-mono">{formatPHP(totalAssets)}</span></div>
-                    <div className="flex justify-between text-slate-600"><span>Total Liabilities</span><span className="font-mono">{formatPHP(totalLiab)}</span></div>
-                    <div className="flex justify-between text-slate-600"><span>Total Equity</span><span className="font-mono">{formatPHP(totalEquity)}</span></div>
-                    <div className="flex justify-between font-bold text-navy-900 border-t-2 border-navy-900 pt-2"><span>Liabilities + Equity</span><span className="font-mono">{formatPHP(totalLiab + totalEquity)}</span></div>
+                    <div className="flex justify-between text-muted-foreground"><span>Total Liabilities</span><span className="font-mono">{formatPHP(totalLiab)}</span></div>
+                    <div className="flex justify-between text-muted-foreground"><span>Total Equity</span><span className="font-mono">{formatPHP(totalEquity)}</span></div>
+                    <div className="flex justify-between font-bold text-[#1F2937] border-t-2 border-[#1F2937] pt-2"><span>Liabilities + Equity</span><span className="font-mono">{formatPHP(totalLiab + totalEquity)}</span></div>
                   </div>
                 </>
               )}
@@ -427,14 +427,14 @@ export default function WorkspacePage() {
                       </div>
                     ))}
                   </div>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs space-y-2">
-                    <div className="font-bold text-navy-900 text-sm border-b pb-2">Statement of Cash Flows (PAS 7)</div>
+                  <div className="rounded-xl border border-border bg-gold-50/70 p-4 text-xs space-y-2">
+                    <div className="font-bold text-[#1F2937] text-sm border-b pb-2">Statement of Cash Flows (PAS 7)</div>
                     <div className="flex justify-between"><span>Operating</span><span className="font-mono">{formatPHP(fs.cfOperating)}</span></div>
                     <div className="flex justify-between"><span>Investing</span><span className="font-mono">{formatPHP(fs.cfInvesting)}</span></div>
                     <div className="flex justify-between"><span>Financing</span><span className="font-mono">{formatPHP(fs.cfFinancing)}</span></div>
                     <div className="flex justify-between font-semibold border-t pt-1"><span>Net Increase/(Decrease)</span><span className="font-mono">{formatPHP(netCashChange)}</span></div>
                     <div className="flex justify-between"><span>Add: Beginning Cash</span><span className="font-mono">{formatPHP(fs.begCash)}</span></div>
-                    <div className="flex justify-between text-sm font-bold text-royal-700 border-t-2 border-navy-900 pt-2"><span>Ending Cash</span><span className="font-mono">{formatPHP(endCash)}</span></div>
+                    <div className="flex justify-between text-sm font-bold text-gold-600 border-t-2 border-[#1F2937] pt-2"><span>Ending Cash</span><span className="font-mono">{formatPHP(endCash)}</span></div>
                   </div>
                 </>
               )}
@@ -449,13 +449,13 @@ export default function WorkspacePage() {
                       </div>
                     ))}
                   </div>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs space-y-2">
-                    <div className="font-bold text-navy-900 text-sm border-b pb-2">Statement of Changes in Equity</div>
+                  <div className="rounded-xl border border-border bg-gold-50/70 p-4 text-xs space-y-2">
+                    <div className="font-bold text-[#1F2937] text-sm border-b pb-2">Statement of Changes in Equity</div>
                     <div className="flex justify-between"><span>Beginning Equity</span><span className="font-mono">{formatPHP(fs.begEquity)}</span></div>
                     <div className="flex justify-between"><span>Add: Investments</span><span className="font-mono">{formatPHP(fs.investments)}</span></div>
                     <div className="flex justify-between"><span>Add: Net Income (from IS)</span><span className="font-mono">{formatPHP(netIncome)}</span></div>
-                    <div className="flex justify-between text-slate-600"><span>Less: Drawings / Dividends</span><span className="font-mono">({formatPHP(fs.drawings)})</span></div>
-                    <div className="flex justify-between text-sm font-bold text-emerald-700 border-t-2 border-navy-900 pt-2"><span>Ending Equity</span><span className="font-mono">{formatPHP(endEquity)}</span></div>
+                    <div className="flex justify-between text-muted-foreground"><span>Less: Drawings / Dividends</span><span className="font-mono">({formatPHP(fs.drawings)})</span></div>
+                    <div className="flex justify-between text-sm font-bold text-emerald-700 border-t-2 border-[#1F2937] pt-2"><span>Ending Equity</span><span className="font-mono">{formatPHP(endEquity)}</span></div>
                   </div>
                 </>
               )}
@@ -478,29 +478,29 @@ export default function WorkspacePage() {
               </div>
             </CardHeader>
             <CardContent className="grid gap-6 md:grid-cols-2">
-              <div className="space-y-3 rounded-xl border border-slate-200 p-4">
-                <div className="font-bold text-sm text-navy-900">Bank Side (Timing Items)</div>
+              <div className="space-y-3 rounded-xl border border-border p-4">
+                <div className="font-bold text-sm text-[#1F2937]">Bank Side (Timing Items)</div>
                 {([['bankBalance', 'Unadjusted Bank Balance'], ['depositsInTransit', 'Add: Deposits in Transit'], ['outstandingChecks', 'Less: Outstanding Checks'], ['bankErrorAdjustment', '± Bank Error Adjustment']] as const).map(([k, lbl]) => (
                   <div key={k} className="space-y-1">
                     <Label>{lbl}</Label>
                     <Input type="number" value={br[k]} onChange={(e) => setBr((p) => ({ ...p, [k]: Number(e.target.value) || 0 }))} />
                   </div>
                 ))}
-                <div className="flex justify-between border-t-2 border-navy-900 pt-2 font-bold text-sm text-royal-700">
+                <div className="flex justify-between border-t-2 border-[#1F2937] pt-2 font-bold text-sm text-gold-600">
                   <span>Adjusted Bank Balance</span>
                   <span className="font-mono tabular-nums">{formatPHP(brRes.adjustedBank)}</span>
                 </div>
               </div>
 
-              <div className="space-y-3 rounded-xl border border-slate-200 p-4">
-                <div className="font-bold text-sm text-navy-900">Book Side (Journalize These!)</div>
+              <div className="space-y-3 rounded-xl border border-border p-4">
+                <div className="font-bold text-sm text-[#1F2937]">Book Side (Journalize These!)</div>
                 {([['bookBalance', 'Unadjusted Book Balance'], ['creditMemo', 'Add: Credit Memos / Collections'], ['bankCharges', 'Less: Bank Service Charges'], ['nsfChecks', 'Less: NSF / DAIF Checks'], ['bookErrorAdjustment', '± Book Error Adjustment']] as const).map(([k, lbl]) => (
                   <div key={k} className="space-y-1">
                     <Label>{lbl}</Label>
                     <Input type="number" value={br[k]} onChange={(e) => setBr((p) => ({ ...p, [k]: Number(e.target.value) || 0 }))} />
                   </div>
                 ))}
-                <div className="flex justify-between border-t-2 border-navy-900 pt-2 font-bold text-sm text-emerald-700">
+                <div className="flex justify-between border-t-2 border-[#1F2937] pt-2 font-bold text-sm text-emerald-700">
                   <span>Adjusted Book Balance</span>
                   <span className="font-mono tabular-nums">{formatPHP(brRes.adjustedBook)}</span>
                 </div>

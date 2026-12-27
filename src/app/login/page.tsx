@@ -46,11 +46,11 @@ function LoginFormInner() {
     <div className="min-h-screen flex items-center justify-center bg-[#f5f7fc] px-4 py-12">
       <div className="w-full max-w-md space-y-5">
         <Link href="/" className="flex items-center justify-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-navy-900 via-royal-600 to-iris-600 text-white shadow">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#1F2937] via-gold-500 to-gold-500 text-white shadow">
             <FileText className="h-5 w-5" />
           </div>
-          <span className="text-xl font-bold text-navy-900">
-            AccounTech <span className="text-royal-600">AI</span>
+          <span className="text-xl font-bold text-[#1F2937]">
+            AccounTech <span className="text-gold-500">AI</span>
           </span>
         </Link>
 
@@ -91,15 +91,15 @@ function LoginFormInner() {
               </Button>
             </form>
 
-            <div className="mt-5 rounded-lg bg-slate-50 border border-slate-200/80 p-3 text-[11px] text-slate-600 space-y-1">
-              <div className="font-semibold text-navy-900">Seeded Accounts (after running `npm run seed`):</div>
+            <div className="mt-5 rounded-lg bg-gold-50 border border-border/80 p-3 text-[11px] text-muted-foreground space-y-1">
+              <div className="font-semibold text-[#1F2937]">Seeded Accounts (after running `npm run seed`):</div>
               <div>Student: <code>student@accountech.ph</code> / <code>ChangeMe!Student2026</code></div>
               <div>Admin: <code>admin@accountech.ph</code> / <code>ChangeMe!Admin2026</code></div>
             </div>
 
-            <p className="mt-4 text-center text-xs text-slate-500">
+            <p className="mt-4 text-center text-xs text-muted-foreground">
               Don’t have an account?{' '}
-              <Link href="/register" className="font-medium text-royal-600 hover:underline">
+              <Link href="/register" className="font-medium text-gold-500 hover:underline">
                 Create student account
               </Link>
             </p>

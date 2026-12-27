@@ -8,8 +8,24 @@ import { useApp } from '@/components/app-provider';
 import { ConfigBanner } from '@/components/status-banner';
 import { Button } from '@/components/ui/button';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, Label, Textarea } from '@/components/ui/primitives';
+import { HelpPanel, PageHeader, StepList } from '@/components/ui/kit';
 import { SEED_SUBJECTS } from '@/data/subjects';
 import { formatPHP } from '@/lib/utils';
+
+const EXAMPLE_PROBLEMS = [
+  {
+    label: 'Depreciation',
+    text: 'On March 1, Cruz Co. purchased equipment for ₱450,000 cash with ₱50,000 residual value and a 5-year useful life. Compute Year 1 depreciation using the straight-line method and prepare the December 31 adjusting entry.',
+  },
+  {
+    label: 'Bank Reconciliation',
+    text: 'The cash balance per books is ₱120,000 and per bank statement is ₱135,000. Outstanding checks total ₱22,000, deposits in transit ₱15,000, and bank service charges are ₱2,000. Prepare the bank reconciliation and the required adjusting entries.',
+  },
+  {
+    label: 'Journal Entry',
+    text: 'Record the journal entries for a ₱100,000 credit sale subject to 12% VAT, collecting half in cash and the remainder on account.',
+  },
+];
 
 const SOLVER_MODES = [
   'Journal Entry Solver',
@@ -114,11 +130,37 @@ export default function SolverPage() {
   return (
     <AppShell>
       <div className="space-y-6 animate-fade-in">
-        <div>
-          <h1 className="text-2xl font-bold text-navy-900">Accounting Problem Solver</h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Structured 10-step pedagogical solutions across 12 specialized modes with journal entry balance verification.
-          </p>
+        <PageHeader
+          title="Accounting Problem Solver"
+          icon={Sparkles}
+          description="Structured 10-step pedagogical solutions across 12 specialized modes with journal entry balance verification."
+        />
+
+        <HelpPanel title="What to provide before solving">
+          <StepList
+            steps={[
+              'Paste or type the full problem statement.',
+              'Select the subject and the problem type.',
+              'Optionally upload a document or image of the problem.',
+              'Click Solve Problem to get an organized, step-by-step solution.',
+            ]}
+          />
+        </HelpPanel>
+
+        <div className="space-y-2">
+          <p className="text-xs font-semibold text-foreground">Try an example problem</p>
+          <div className="flex flex-wrap gap-2">
+            {EXAMPLE_PROBLEMS.map((ex) => (
+              <button
+                key={ex.label}
+                type="button"
+                onClick={() => setProblemText(ex.text)}
+                className="rounded-full border border-gold-200 bg-white px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-gold-50 hover:text-gold-800"
+              >
+                {ex.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {!user && <ConfigBanner kind="auth" />}
@@ -138,7 +180,7 @@ export default function SolverPage() {
                   <select
                     value={solverMode}
                     onChange={(e) => setSolverMode(e.target.value)}
-                    className="flex h-9.5 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-navy-900"
+                    className="flex h-9.5 w-full rounded-lg border border-border bg-white px-2.5 text-xs text-[#1F2937]"
                   >
                     {SOLVER_MODES.map((m) => (
                       <option key={m} value={m}>{m}</option>
@@ -151,7 +193,7 @@ export default function SolverPage() {
                     <select
                       value={subjectSlug}
                       onChange={(e) => setSubjectSlug(e.target.value)}
-                      className="flex h-9.5 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                      className="flex h-9.5 w-full rounded-lg border border-border bg-white px-2 text-xs"
                     >
                       {SEED_SUBJECTS.map((s) => (
                         <option key={s.slug} value={s.slug}>{s.shortTitle}</option>
@@ -163,7 +205,7 @@ export default function SolverPage() {
                     <select
                       value={language}
                       onChange={(e) => setLanguage(e.target.value as typeof language)}
-                      className="flex h-9.5 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                      className="flex h-9.5 w-full rounded-lg border border-border bg-white px-2 text-xs"
                     >
                       <option value="en">English</option>
                       <option value="bilingual">EN + Filipino</option>
@@ -188,7 +230,7 @@ export default function SolverPage() {
                     type="file"
                     accept=".pdf,.docx,.pptx,.txt,.jpg,.jpeg,.png"
                     onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-                    className="block w-full text-xs text-slate-600 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-xs file:font-medium"
+                    className="block w-full text-xs text-muted-foreground file:mr-2 file:rounded-lg file:border-0 file:bg-gold-50 file:px-3 file:py-1.5 file:text-xs file:font-medium"
                   />
                 </div>
                 {materials.length > 0 && (
@@ -197,7 +239,7 @@ export default function SolverPage() {
                     <select
                       value={materialId}
                       onChange={(e) => setMaterialId(e.target.value)}
-                      className="flex h-9.5 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                      className="flex h-9.5 w-full rounded-lg border border-border bg-white px-2 text-xs"
                     >
                       <option value="">None</option>
                       {materials.map((m) => (
@@ -229,76 +271,76 @@ export default function SolverPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               {!solution ? (
-                <div className="rounded-xl border border-dashed border-slate-200 p-10 text-center text-xs text-slate-500 space-y-2">
-                  <Sparkles className="h-8 w-8 mx-auto text-slate-300" />
-                  <p className="font-medium text-navy-900">Ready to analyze your accounting problem</p>
+                <div className="rounded-xl border border-dashed border-border p-10 text-center text-xs text-muted-foreground space-y-2">
+                  <Sparkles className="h-8 w-8 mx-auto text-[#D1D5DB]" />
+                  <p className="font-medium text-[#1F2937]">Ready to analyze your accounting problem</p>
                   <p>Every solution displays: Problem Analysis, Given, Required, Concept, Formula, Reasoning, Step-by-Step Computation, Journal Entries, Final Answer, and Verification.</p>
                 </div>
               ) : (
                 <div className="space-y-3 text-xs leading-relaxed">
-                  <div className="rounded-lg bg-slate-50 p-3 border border-slate-200/80">
-                    <div className="font-bold text-navy-900 mb-1">1. Understand the Problem</div>
-                    <p className="text-slate-700">{solution.understandProblem}</p>
+                  <div className="rounded-lg bg-gold-50 p-3 border border-border/80">
+                    <div className="font-bold text-[#1F2937] mb-1">1. Understand the Problem</div>
+                    <p className="text-foreground">{solution.understandProblem}</p>
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-lg bg-slate-50 p-3 border border-slate-200/80">
-                      <div className="font-bold text-navy-900 mb-1">2. Given Information</div>
-                      <ul className="list-disc list-inside text-slate-700 space-y-0.5">
+                    <div className="rounded-lg bg-gold-50 p-3 border border-border/80">
+                      <div className="font-bold text-[#1F2937] mb-1">2. Given Information</div>
+                      <ul className="list-disc list-inside text-foreground space-y-0.5">
                         {solution.givenInformation.map((g, i) => <li key={i}>{g}</li>)}
                       </ul>
                     </div>
-                    <div className="rounded-lg bg-slate-50 p-3 border border-slate-200/80">
-                      <div className="font-bold text-navy-900 mb-1">3. Required Output</div>
-                      <p className="text-slate-700">{solution.requiredOutput}</p>
+                    <div className="rounded-lg bg-gold-50 p-3 border border-border/80">
+                      <div className="font-bold text-[#1F2937] mb-1">3. Required Output</div>
+                      <p className="text-foreground">{solution.requiredOutput}</p>
                     </div>
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-lg bg-royal-50/60 p-3 border border-royal-100">
-                      <div className="font-bold text-navy-900 mb-1">4. Accounting Concept</div>
-                      <p className="text-royal-800 font-medium">{solution.accountingConcept}</p>
+                    <div className="rounded-lg bg-gold-50/60 p-3 border border-gold-100">
+                      <div className="font-bold text-[#1F2937] mb-1">4. Accounting Concept</div>
+                      <p className="text-gold-700 font-medium">{solution.accountingConcept}</p>
                     </div>
-                    <div className="rounded-lg bg-royal-50/60 p-3 border border-royal-100">
-                      <div className="font-bold text-navy-900 mb-1">5. Applicable Formula / Method</div>
-                      <p className="font-mono text-royal-800">{solution.applicableFormulaOrMethod}</p>
+                    <div className="rounded-lg bg-gold-50/60 p-3 border border-gold-100">
+                      <div className="font-bold text-[#1F2937] mb-1">5. Applicable Formula / Method</div>
+                      <p className="font-mono text-gold-700">{solution.applicableFormulaOrMethod}</p>
                     </div>
                   </div>
 
-                  <div className="rounded-lg bg-slate-50 p-3 border border-slate-200/80">
-                    <div className="font-bold text-navy-900 mb-1">6. Why This Method Applies</div>
-                    <p className="text-slate-700">{solution.whyMethodApplies}</p>
+                  <div className="rounded-lg bg-gold-50 p-3 border border-border/80">
+                    <div className="font-bold text-[#1F2937] mb-1">6. Why This Method Applies</div>
+                    <p className="text-foreground">{solution.whyMethodApplies}</p>
                   </div>
 
-                  <div className="rounded-lg bg-white p-3 border border-slate-200">
-                    <div className="font-bold text-navy-900 mb-1.5">7. Step-by-Step Computation</div>
-                    <ol className="list-decimal list-inside space-y-1 text-slate-700">
+                  <div className="rounded-lg bg-white p-3 border border-border">
+                    <div className="font-bold text-[#1F2937] mb-1.5">7. Step-by-Step Computation</div>
+                    <ol className="list-decimal list-inside space-y-1 text-foreground">
                       {solution.stepByStepComputation.map((s, i) => <li key={i}>{s}</li>)}
                     </ol>
                   </div>
 
                   {solution.journalEntries.length > 0 && (
-                    <div className="rounded-lg border border-slate-200 overflow-hidden">
-                      <div className="bg-navy-900 px-3 py-2 text-xs font-semibold text-white">8. Journal Entries</div>
+                    <div className="rounded-lg border border-border overflow-hidden">
+                      <div className="bg-[#1F2937] px-3 py-2 text-xs font-semibold text-white">8. Journal Entries</div>
                       <table className="w-full text-xs">
-                        <thead className="bg-slate-50 text-slate-600">
+                        <thead className="bg-gold-50 text-muted-foreground">
                           <tr>
                             <th className="px-3 py-2 text-left">Account</th>
                             <th className="px-3 py-2 text-right">Debit</th>
                             <th className="px-3 py-2 text-right">Credit</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-border">
                           {solution.journalEntries.map((je, i) => (
                             <tr key={i}>
-                              <td className={`px-3 py-2 ${je.credit ? 'pl-8 text-slate-600' : 'font-medium text-navy-900'}`}>{je.account}</td>
+                              <td className={`px-3 py-2 ${je.credit ? 'pl-8 text-muted-foreground' : 'font-medium text-[#1F2937]'}`}>{je.account}</td>
                               <td className="px-3 py-2 text-right font-mono tabular-nums">{je.debit ? formatPHP(je.debit) : ''}</td>
                               <td className="px-3 py-2 text-right font-mono tabular-nums">{je.credit ? formatPHP(je.credit) : ''}</td>
                             </tr>
                           ))}
                         </tbody>
                         {check && (
-                          <tfoot className="bg-slate-50 font-semibold text-navy-900">
+                          <tfoot className="bg-gold-50 font-semibold text-[#1F2937]">
                             <tr>
                               <td className="px-3 py-2">Totals</td>
                               <td className="px-3 py-2 text-right font-mono">{formatPHP(check.totalDebit)}</td>
@@ -315,13 +357,13 @@ export default function SolverPage() {
                     <p className="text-sm font-semibold text-emerald-800">{solution.finalAnswer}</p>
                   </div>
 
-                  <div className="rounded-lg bg-iris-50/70 border border-iris-200/70 p-3">
-                    <div className="font-bold text-iris-900 mb-0.5">10. How to Verify the Result</div>
-                    <p className="text-slate-700">{solution.verification}</p>
+                  <div className="rounded-lg bg-gold-50/70 border border-gold-200/70 p-3">
+                    <div className="font-bold text-gold-500 mb-0.5">10. How to Verify the Result</div>
+                    <p className="text-foreground">{solution.verification}</p>
                   </div>
 
                   {solution.assumptions.length > 0 && (
-                    <div className="text-[11px] text-slate-500">
+                    <div className="text-[11px] text-muted-foreground">
                       <strong>Assumptions:</strong> {solution.assumptions.join(' · ')}
                     </div>
                   )}

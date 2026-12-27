@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Layers, Loader2, Plus, RotateCw, Sparkles, Trash2 } from 'lucide-react';
+import { GraduationCap, Layers, Loader2, Plus, RotateCw, Sparkles, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { AppShell } from '@/components/app-shell';
 import { useApp } from '@/components/app-provider';
 import { ConfigBanner } from '@/components/status-banner';
 import { Button } from '@/components/ui/button';
 import { Badge, Card, CardContent, CardHeader, CardTitle, Input, Label, Textarea } from '@/components/ui/primitives';
+import { HelpPanel, PageHeader, StepList } from '@/components/ui/kit';
 import { SEED_SUBJECTS } from '@/data/subjects';
 
 interface FlashcardRow {
@@ -120,20 +121,40 @@ export default function FlashcardsPage() {
   return (
     <AppShell>
       <div className="space-y-6 animate-fade-in">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-bold text-navy-900">AI Flashcards & Spaced Repetition</h1>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Flip cards, rate recall difficulty, and let the SM-2 algorithm schedule optimal reviews.
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Badge variant="iris">{dueCount} due for review</Badge>
-            <Button size="sm" variant="outline" onClick={handleFromMistakes} disabled={!user}>
-              Import Quiz Mistakes
-            </Button>
-          </div>
-        </div>
+        <PageHeader
+          title="Flashcard Trainer"
+          description="Flip cards, rate recall difficulty, and let the SM-2 algorithm schedule optimal reviews."
+          icon={Layers}
+          actions={
+            <>
+              <Badge variant="iris">{dueCount} due for review</Badge>
+              <Button
+                size="sm"
+                onClick={() => {
+                  setCurrentIdx(0);
+                  setFlipped(false);
+                }}
+                disabled={cards.length === 0}
+              >
+                <GraduationCap className="h-4 w-4" /> Start Studying
+              </Button>
+              <Button size="sm" variant="outline" onClick={handleFromMistakes} disabled={!user}>
+                Import Quiz Mistakes
+              </Button>
+            </>
+          }
+        />
+
+        <HelpPanel title="How to study with flashcards">
+          <StepList
+            steps={[
+              'Pick a subject and start a study session.',
+              'Read the prompt, then flip the card to reveal the answer.',
+              'Mark the card as known or review it again later.',
+              'Finish the deck to complete your session.',
+            ]}
+          />
+        </HelpPanel>
 
         {!user && <ConfigBanner kind="auth" />}
 
@@ -142,9 +163,9 @@ export default function FlashcardsPage() {
           <div className="lg:col-span-2 space-y-4">
             {!activeCard ? (
               <Card>
-                <CardContent className="p-12 text-center text-xs text-slate-500">
-                  <Layers className="h-8 w-8 mx-auto text-slate-300 mb-2" />
-                  <p className="font-semibold text-navy-900">Your flashcard deck is empty</p>
+                <CardContent className="p-12 text-center text-xs text-muted-foreground">
+                  <Layers className="h-8 w-8 mx-auto text-[#D1D5DB] mb-2" />
+                  <p className="font-semibold text-[#1F2937]">Your flashcard deck is empty</p>
                   <p className="mt-1">Add cards manually, import quiz mistakes, or generate cards with AI.</p>
                 </CardContent>
               </Card>
@@ -160,31 +181,31 @@ export default function FlashcardsPage() {
                     }`}
                   >
                     {/* Front */}
-                    <div className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-elevated backface-hidden">
+                    <div className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-elevated backface-hidden">
                       <div className="flex items-center justify-between">
                         <Badge>{activeCard.topicTitle}</Badge>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-muted-foreground">
                           Card {currentIdx + 1} / {cards.length} · Click to flip
                         </span>
                       </div>
-                      <div className="text-center text-base sm:text-lg font-semibold text-navy-900 leading-relaxed px-4">
+                      <div className="text-center text-base sm:text-lg font-semibold text-[#1F2937] leading-relaxed px-4">
                         {activeCard.front}
                       </div>
-                      <div className="flex items-center justify-center gap-1.5 text-xs text-royal-600 font-medium">
+                      <div className="flex items-center justify-center gap-1.5 text-xs text-gold-500 font-medium">
                         <RotateCw className="h-3.5 w-3.5" /> Tap card to reveal answer
                       </div>
                     </div>
 
                     {/* Back */}
-                    <div className="absolute inset-0 flex flex-col justify-between rounded-2xl bg-navy-900 text-white p-6 shadow-elevated backface-hidden rotate-y-180">
+                    <div className="absolute inset-0 flex flex-col justify-between rounded-2xl bg-[#1F2937] text-white p-6 shadow-elevated backface-hidden rotate-y-180">
                       <div className="flex items-center justify-between">
                         <Badge className="bg-white/15 text-white border-white/20">Answer</Badge>
-                        <span className="text-[11px] text-slate-300">Interval: {activeCard.intervalDays}d</span>
+                        <span className="text-[11px] text-[#D1D5DB]">Interval: {activeCard.intervalDays}d</span>
                       </div>
                       <div className="text-center text-sm sm:text-base leading-relaxed whitespace-pre-wrap px-4">
                         {activeCard.back}
                       </div>
-                      <div className="text-center text-[11px] text-slate-400">Rate recall below to schedule next review</div>
+                      <div className="text-center text-[11px] text-muted-foreground">Rate recall below to schedule next review</div>
                     </div>
                   </div>
                 </div>
@@ -212,21 +233,21 @@ export default function FlashcardsPage() {
                     <div
                       key={c.id}
                       className={`flex items-center justify-between rounded-lg border p-2.5 text-xs cursor-pointer ${
-                        idx === currentIdx ? 'border-royal-400 bg-royal-50/40' : 'border-slate-200'
+                        idx === currentIdx ? 'border-gold-400 bg-gold-50/40' : 'border-border'
                       }`}
                       onClick={() => {
                         setCurrentIdx(idx);
                         setFlipped(false);
                       }}
                     >
-                      <span className="truncate font-medium text-navy-900">{c.front}</span>
+                      <span className="truncate font-medium text-[#1F2937]">{c.front}</span>
                       <button
                         onClick={async (e) => {
                           e.stopPropagation();
                           await fetch(`/api/flashcards/${c.id}/review`, { method: 'DELETE' });
                           loadCards();
                         }}
-                        className="ml-2 text-slate-400 hover:text-red-600"
+                        className="ml-2 text-muted-foreground hover:text-red-600"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -249,7 +270,7 @@ export default function FlashcardsPage() {
                   <select
                     value={subjectSlug}
                     onChange={(e) => setSubjectSlug(e.target.value)}
-                    className="flex h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                    className="flex h-9 w-full rounded-lg border border-border bg-white px-2 text-xs"
                   >
                     {SEED_SUBJECTS.map((s) => (
                       <option key={s.slug} value={s.slug}>{s.title}</option>
@@ -273,7 +294,7 @@ export default function FlashcardsPage() {
                 </Button>
               </form>
 
-              <div className="border-t border-slate-100 pt-3">
+              <div className="border-t border-border pt-3">
                 <Button variant="iris" className="w-full" onClick={handleGenerateAI} disabled={generating || !user}>
                   {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                   Generate 5 with AI {system.aiConfigured ? '' : '(Key Needed)'}

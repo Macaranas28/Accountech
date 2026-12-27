@@ -19,6 +19,7 @@ export interface IUser extends Document {
   lastStudyDate?: Date;
   weeklyGoalMinutes: number;
   isActive: boolean;
+  hasCompletedOnboarding: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -42,6 +43,7 @@ const UserSchema = new Schema<IUser>(
     lastStudyDate: { type: Date },
     weeklyGoalMinutes: { type: Number, default: 420, min: 30, max: 4200 },
     isActive: { type: Boolean, default: true },
+    hasCompletedOnboarding: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

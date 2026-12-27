@@ -9,6 +9,7 @@ import { useApp } from '@/components/app-provider';
 import { ConfigBanner } from '@/components/status-banner';
 import { Button } from '@/components/ui/button';
 import { Badge, Card, Input } from '@/components/ui/primitives';
+import { HelpPanel, PageHeader, StepList } from '@/components/ui/kit';
 import { SEED_SUBJECTS } from '@/data/subjects';
 
 interface Citation {
@@ -152,22 +153,34 @@ function TutorInner() {
   return (
     <AppShell>
       <div className="space-y-4 animate-fade-in">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h1 className="text-2xl font-bold text-navy-900">AI Personal Tutor</h1>
-            <p className="text-xs text-slate-600">Conversational Accountancy professor with RAG citations and English/Filipino explanations</p>
-          </div>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => {
-              setActiveId(null);
-              setMessages([]);
-            }}
-          >
-            <MessageSquarePlus className="h-4 w-4" /> New Chat
-          </Button>
-        </div>
+        <PageHeader
+          title="AI Personal Tutor"
+          icon={Bot}
+          description="Ask accounting questions, get step-by-step explanations, and study sourced from your own uploaded reviewers."
+          actions={
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                setActiveId(null);
+                setMessages([]);
+              }}
+            >
+              <MessageSquarePlus className="h-4 w-4" /> New Chat
+            </Button>
+          }
+        />
+
+        <HelpPanel title="How to use the AI Tutor">
+          <StepList
+            steps={[
+              'Type your accounting question in the chat box below.',
+              'Choose a mode (Beginner or Advanced) and a language (English, Filipino, or Bilingual).',
+              'Optionally pick a source or subject so answers use your uploaded reviewers.',
+              'Ask follow-up questions any time to get step-by-step explanations.',
+            ]}
+          />
+        </HelpPanel>
 
         {!user && <ConfigBanner kind="auth" />}
         {!system.aiConfigured && <ConfigBanner kind="ai" />}
@@ -175,18 +188,18 @@ function TutorInner() {
         <div className="grid gap-4 lg:grid-cols-4">
           {/* Left History Panel */}
           <Card className="p-3 lg:col-span-1 flex flex-col max-h-[680px]">
-            <div className="text-xs font-semibold text-navy-900 px-1.5 pb-2 border-b border-slate-100">
+            <div className="text-xs font-semibold text-[#1F2937] px-1.5 pb-2 border-b border-border">
               Chat History ({conversations.length})
             </div>
             <div className="flex-1 overflow-y-auto pt-2 space-y-1">
               {conversations.length === 0 ? (
-                <div className="p-3 text-[11px] text-slate-500">Previous tutoring sessions appear here.</div>
+                <div className="p-3 text-[11px] text-muted-foreground">Previous tutoring sessions appear here.</div>
               ) : (
                 conversations.map((c) => (
                   <div
                     key={c.id}
                     className={`group flex items-center justify-between gap-1 rounded-lg px-2.5 py-2 text-xs cursor-pointer transition-colors ${
-                      activeId === c.id ? 'bg-royal-50 text-royal-800 font-medium' : 'hover:bg-slate-50 text-slate-700'
+                      activeId === c.id ? 'bg-gold-50 text-gold-700 font-medium' : 'hover:bg-gold-50 text-foreground'
                     }`}
                     onClick={() => openConversation(c.id)}
                   >
@@ -196,7 +209,7 @@ function TutorInner() {
                         e.stopPropagation();
                         deleteConversation(c.id);
                       }}
-                      className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-600"
+                      className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-red-600"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -209,11 +222,11 @@ function TutorInner() {
           {/* Main Chat Workspace */}
           <Card className="lg:col-span-3 flex flex-col h-[680px]">
             {/* Mode & Source Controls */}
-            <div className="border-b border-slate-200/80 p-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4 bg-slate-50/70 rounded-t-xl">
+            <div className="border-b border-border/80 p-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4 bg-gold-50/70 rounded-t-xl">
               <select
                 value={tutorMode}
                 onChange={(e) => setTutorMode(e.target.value as typeof tutorMode)}
-                className="h-8.5 rounded-lg border border-slate-200 bg-white px-2 text-xs text-navy-900"
+                className="h-8.5 rounded-lg border border-border bg-white px-2 text-xs text-[#1F2937]"
                 title="Tutoring Mode"
               >
                 {TUTOR_MODES.map((m) => (
@@ -223,7 +236,7 @@ function TutorInner() {
               <select
                 value={language}
                 onChange={(e) => setLanguage(e.target.value as typeof language)}
-                className="h-8.5 rounded-lg border border-slate-200 bg-white px-2 text-xs text-navy-900"
+                className="h-8.5 rounded-lg border border-border bg-white px-2 text-xs text-[#1F2937]"
                 title="Language"
               >
                 <option value="bilingual">English + Filipino</option>
@@ -233,7 +246,7 @@ function TutorInner() {
               <select
                 value={sourceMode}
                 onChange={(e) => setSourceMode(e.target.value as typeof sourceMode)}
-                className="h-8.5 rounded-lg border border-slate-200 bg-white px-2 text-xs text-navy-900"
+                className="h-8.5 rounded-lg border border-border bg-white px-2 text-xs text-[#1F2937]"
                 title="Knowledge Source"
               >
                 <option value="combined">Combined Knowledge</option>
@@ -243,7 +256,7 @@ function TutorInner() {
               <select
                 value={subjectSlug}
                 onChange={(e) => setSubjectSlug(e.target.value)}
-                className="h-8.5 rounded-lg border border-slate-200 bg-white px-2 text-xs text-navy-900"
+                className="h-8.5 rounded-lg border border-border bg-white px-2 text-xs text-[#1F2937]"
                 title="Subject Focus"
               >
                 <option value="all">All Subjects</option>
@@ -255,7 +268,7 @@ function TutorInner() {
                 <select
                   value={selectedMaterialId}
                   onChange={(e) => setSelectedMaterialId(e.target.value)}
-                  className="h-8.5 rounded-lg border border-slate-200 bg-white px-2 text-xs text-navy-900 sm:col-span-2 xl:col-span-4"
+                  className="h-8.5 rounded-lg border border-border bg-white px-2 text-xs text-[#1F2937] sm:col-span-2 xl:col-span-4"
                 >
                   <option value="">All My Uploaded Materials (auto-retrieve)</option>
                   {materials.map((m) => (
@@ -269,12 +282,12 @@ function TutorInner() {
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
               {messages.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center max-w-xl mx-auto space-y-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-royal-50 text-royal-600">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-50 text-gold-500">
                     <Bot className="h-6 w-6" />
                   </div>
                   <div>
-                    <h2 className="text-base font-semibold text-navy-900">Ask your Accountancy Professor</h2>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <h2 className="text-base font-semibold text-[#1F2937]">Ask your Accountancy Professor</h2>
+                    <p className="text-xs text-muted-foreground mt-1">
                       Get clear step-by-step explanations, misconceptions flagged, examples, and citations to PFRS/PAS or your uploaded reviewer pages.
                     </p>
                   </div>
@@ -283,7 +296,7 @@ function TutorInner() {
                       <button
                         key={p}
                         onClick={() => handleSend(undefined, p)}
-                        className="rounded-xl border border-slate-200 bg-white p-3 text-left text-xs text-navy-800 hover:border-royal-300 hover:bg-royal-50/40 transition-colors"
+                        className="rounded-xl border border-border bg-white p-3 text-left text-xs text-[#1F2937] hover:border-gold-300 hover:bg-gold-50/40 transition-colors"
                       >
                         {p}
                       </button>
@@ -296,13 +309,13 @@ function TutorInner() {
                     <div
                       className={`max-w-[85%] rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap ${
                         m.role === 'user'
-                          ? 'bg-royal-600 text-white shadow-sm'
-                          : 'bg-slate-100 text-navy-900 border border-slate-200/70'
+                          ? 'bg-gold-500 text-white shadow-sm'
+                          : 'bg-gold-50 text-[#1F2937] border border-border/70'
                       }`}
                     >
                       {m.content}
                       {m.citations && m.citations.length > 0 && (
-                        <div className="mt-3 pt-2.5 border-t border-slate-200/80 flex flex-wrap gap-1.5">
+                        <div className="mt-3 pt-2.5 border-t border-border/80 flex flex-wrap gap-1.5">
                           {m.citations.map((c, ci) => (
                             <Badge key={ci} variant={c.sourceType === 'uploaded' ? 'iris' : 'default'}>
                               {c.sourceType === 'uploaded' ? <FileText className="h-3 w-3" /> : <BookOpen className="h-3 w-3" />}
@@ -317,15 +330,15 @@ function TutorInner() {
                 ))
               )}
               {sending && (
-                <div className="flex items-center gap-2 text-xs text-slate-500">
-                  <Loader2 className="h-4 w-4 animate-spin text-royal-600" />
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <Loader2 className="h-4 w-4 animate-spin text-gold-500" />
                   Retrieving sources & drafting explanation...
                 </div>
               )}
             </div>
 
             {/* Composer */}
-            <form onSubmit={handleSend} className="border-t border-slate-200 p-3 flex gap-2 bg-white rounded-b-xl">
+            <form onSubmit={handleSend} className="border-t border-border p-3 flex gap-2 bg-white rounded-b-xl">
               <Input
                 placeholder="Ask a question about PFRS, tax rules, journal entries, or your uploaded PDF..."
                 value={input}

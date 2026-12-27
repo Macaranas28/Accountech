@@ -7,7 +7,7 @@ export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDi
     <div
       ref={ref}
       className={cn(
-        'rounded-xl border border-slate-200/80 bg-white text-card-foreground shadow-soft',
+        'rounded-xl border border-gold-100 bg-white text-card-foreground shadow-soft',
         className
       )}
       {...props}
@@ -25,14 +25,14 @@ CardHeader.displayName = 'CardHeader';
 
 export const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(
   ({ className, ...props }, ref) => (
-    <h3 ref={ref} className={cn('text-base font-semibold tracking-tight text-navy-900', className)} {...props} />
+    <h3 ref={ref} className={cn('text-base font-semibold tracking-tight text-foreground', className)} {...props} />
   )
 );
 CardTitle.displayName = 'CardTitle';
 
 export const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
   ({ className, ...props }, ref) => (
-    <p ref={ref} className={cn('text-xs text-slate-500 leading-relaxed', className)} {...props} />
+    <p ref={ref} className={cn('text-xs text-muted-foreground leading-relaxed', className)} {...props} />
   )
 );
 CardDescription.displayName = 'CardDescription';
@@ -49,13 +49,14 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-royal-50 text-royal-700 border border-royal-100',
-        navy: 'bg-navy-900 text-white',
-        iris: 'bg-iris-50 text-iris-700 border border-iris-200/70',
+        default: 'bg-gold-100 text-gold-800 border border-gold-200',
+        navy: 'bg-[#1F2937] text-white',
+        iris: 'bg-gold-50 text-gold-700 border border-gold-200/70',
+        gold: 'bg-gold-gradient text-gold-950 border border-gold-400/60',
         success: 'bg-emerald-50 text-emerald-700 border border-emerald-200/70',
         warning: 'bg-amber-50 text-amber-700 border border-amber-200/70',
         danger: 'bg-red-50 text-red-700 border border-red-200/70',
-        muted: 'bg-slate-100 text-slate-600 border border-slate-200/70',
+        muted: 'bg-gold-50 text-muted-foreground border border-border/70',
       },
     },
     defaultVariants: {
@@ -75,7 +76,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
     <input
       type={type}
       className={cn(
-        'flex h-9.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-900 shadow-sm transition-colors placeholder:text-slate-400 focus-visible:outline-none focus-visible:border-royal-500 focus-visible:ring-2 focus-visible:ring-royal-500/20 disabled:cursor-not-allowed disabled:opacity-50',
+        'flex h-9.5 w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:border-gold-400 focus-visible:ring-2 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-50',
         className
       )}
       ref={ref}
@@ -89,7 +90,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTML
   ({ className, ...props }, ref) => (
     <textarea
       className={cn(
-        'flex min-h-[88px] w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-navy-900 shadow-sm transition-colors placeholder:text-slate-400 focus-visible:outline-none focus-visible:border-royal-500 focus-visible:ring-2 focus-visible:ring-royal-500/20 disabled:cursor-not-allowed disabled:opacity-50',
+        'flex min-h-[88px] w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2.5 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:border-gold-400 focus-visible:ring-2 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-50',
         className
       )}
       ref={ref}
@@ -100,15 +101,15 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTML
 Textarea.displayName = 'Textarea';
 
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
-  return <label className={cn('text-xs font-medium text-navy-800 leading-none', className)} {...props} />;
+  return <label className={cn('text-xs font-medium text-foreground leading-none', className)} {...props} />;
 }
 
 export function ProgressBar({ value, className, barClassName }: { value: number; className?: string; barClassName?: string }) {
   const clamped = Math.max(0, Math.min(100, value));
   return (
-    <div className={cn('h-2 w-full overflow-hidden rounded-full bg-slate-100', className)}>
+    <div className={cn('h-2 w-full overflow-hidden rounded-full bg-gold-100', className)}>
       <div
-        className={cn('h-full rounded-full bg-royal-600 transition-all duration-300', barClassName)}
+        className={cn('h-full rounded-full bg-primary transition-all duration-300', barClassName)}
         style={{ width: `${clamped}%` }}
       />
     </div>

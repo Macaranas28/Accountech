@@ -48,7 +48,7 @@ const SubjectSchema = new Schema<ISubject>(
     },
     description: { type: String, required: true },
     icon: { type: String, default: 'BookOpen' },
-    accentColor: { type: String, default: '#2556eb' },
+    accentColor: { type: String, default: '#EAB308' },
     order: { type: Number, default: 1, index: true },
     cpaleWeight: { type: String },
     standards: [{ type: String }],

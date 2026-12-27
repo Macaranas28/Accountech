@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Loader2, Save, Settings as SettingsIcon } from 'lucide-react';
+import { Loader2, RotateCcw, Save, Settings as SettingsIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { AppShell } from '@/components/app-shell';
 import { useApp } from '@/components/app-provider';
 import { ConfigBanner } from '@/components/status-banner';
+import { ONBOARDING_REOPEN_EVENT } from '@/components/onboarding-guide';
 import { Button } from '@/components/ui/button';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } from '@/components/ui/primitives';
 
@@ -63,8 +64,8 @@ export default function SettingsPage() {
     <AppShell>
       <div className="space-y-6 animate-fade-in max-w-3xl">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Settings & Profile</h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">Manage your academic profile, AI Tutor language, study goals, and gamification preferences.</p>
+          <h1 className="text-2xl font-bold text-[#1F2937]">Settings & Profile</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">Manage your academic profile, AI Tutor language, study goals, and gamification preferences.</p>
         </div>
 
         {!user && <ConfigBanner kind="auth" />}
@@ -72,7 +73,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <SettingsIcon className="h-4 w-4 text-royal-600" />
+              <SettingsIcon className="h-4 w-4 text-gold-500" />
               Student Profile & Preferences
             </CardTitle>
           </CardHeader>
@@ -97,7 +98,7 @@ export default function SettingsPage() {
                     value={preferredLanguage}
                     onChange={(e) => setPreferredLanguage(e.target.value as typeof preferredLanguage)}
                     disabled={!user}
-                    className="flex h-9.5 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs"
+                    className="flex h-9.5 w-full rounded-lg border border-border bg-white px-2.5 text-xs"
                   >
                     <option value="bilingual">Bilingual (English + Filipino)</option>
                     <option value="en">English Only</option>
@@ -114,7 +115,7 @@ export default function SettingsPage() {
                 </div>
               </div>
 
-              <label className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs cursor-pointer">
+              <label className="flex items-center gap-2.5 rounded-lg border border-border bg-gold-50 p-3 text-xs cursor-pointer">
                 <input
                   type="checkbox"
                   checked={gamificationEnabled}
@@ -122,8 +123,8 @@ export default function SettingsPage() {
                   disabled={!user}
                 />
                 <span>
-                  <strong className="text-navy-900">Enable Gamification (XP, Streaks & Badges)</strong>
-                  <span className="block text-slate-500">Keep learning rewards optional and distraction-free.</span>
+                  <strong className="text-[#1F2937]">Enable Gamification (XP, Streaks & Badges)</strong>
+                  <span className="block text-muted-foreground">Keep learning rewards optional and distraction-free.</span>
                 </span>
               </label>
 
@@ -137,27 +138,44 @@ export default function SettingsPage() {
 
         <Card>
           <CardHeader>
+            <CardTitle className="text-base">Getting Started Guide</CardTitle>
+            <CardDescription>Replay the quick tour that introduces each AccounTech AI module</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => window.dispatchEvent(new Event(ONBOARDING_REOPEN_EVENT))}
+            >
+              <RotateCcw className="h-4 w-4" />
+              View Guide Again
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
             <CardTitle className="text-base">Platform Service Status</CardTitle>
             <CardDescription>Live integration status from server environment configuration</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2 text-xs">
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 p-3">
+            <div className="flex items-center justify-between rounded-lg border border-border p-3">
               <span>MongoDB Database</span>
               <Badge variant={system.mongoConfigured ? 'success' : 'warning'}>
                 {system.mongoConfigured ? 'Configured' : 'Not Set'}
               </Badge>
             </div>
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 p-3">
+            <div className="flex items-center justify-between rounded-lg border border-border p-3">
               <span>OpenAI / LLM Provider</span>
               <Badge variant={system.aiConfigured ? 'success' : 'warning'}>
                 {system.aiConfigured ? system.aiModel || 'Configured' : 'Key Missing'}
               </Badge>
             </div>
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 p-3">
+            <div className="flex items-center justify-between rounded-lg border border-border p-3">
               <span>File Storage Provider</span>
               <Badge variant="default">{system.storageProvider}</Badge>
             </div>
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 p-3">
+            <div className="flex items-center justify-between rounded-lg border border-border p-3">
               <span>Max Upload Limit</span>
               <Badge variant="muted">{system.maxUploadSizeMB} MB</Badge>
             </div>
